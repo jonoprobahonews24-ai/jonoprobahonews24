@@ -70,6 +70,11 @@
         ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 3px; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body.dark-reading-mode { background-color: #0b1120; color: #f1f5f9; }
+        body.dark-reading-mode .bg-white { background-color: #111827 !important; color: #f1f5f9 !important; border-color: #1f2937 !important; }
+        body.dark-reading-mode .bg-slate-50, body.dark-reading-mode .bg-gray-50 { background-color: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+        body.dark-reading-mode .text-gray-900, body.dark-reading-mode .text-gray-800, body.dark-reading-mode .text-black { color: #f8fafc !important; }
+        body.dark-reading-mode .text-gray-700, body.dark-reading-mode .text-gray-600 { color: #cbd5e1 !important; }
     </style>
     <script>
         let deferredPwaPrompt = null;
@@ -204,6 +209,9 @@
                 </span>
             </div>
             <div class="flex items-center space-x-2">
+                <button id="dark-mode-toggle-btn" onclick="toggleDarkMode()" title="ডার্ক / লাইট মোড" class="bg-gray-800 hover:bg-gray-700 text-amber-300 px-2.5 py-1 rounded-md text-xs font-bold transition border border-gray-600">
+                    <i class="fas fa-moon"></i>
+                </button>
                 <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-md text-xs font-bold transition flex items-center gap-1.5 shadow animate-pulse">
                     <i class="fas fa-download"></i> অ্যাপ ইনস্টল
                 </button>
@@ -239,301 +247,259 @@
                     </div>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h1 id="header-portal-name" class="font-masthead text-3xl sm:text-4xl tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] leading-none pt-1">
-                            জনপ্রবাহ<span class="text-red-500 font-sans font-black">২৪</span>
-                        </h1>
-                        <span class="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shadow animate-pulse">LIVE</span>
-                    </div>
-                    <p id="header-portal-slogan" class="text-xs sm:text-sm font-semibold text-sky-200 drop-shadow mt-1">সত্যের পথে জনতার পাশে</p>
+                    <h1 class="font-masthead text-3xl sm:text-5xl text-white tracking-wide drop-shadow">জনপ্রবাহ<span class="text-red-500">২৪</span></h1>
+                    <p id="header-portal-slogan" class="text-xs sm:text-sm text-sky-200 font-semibold">সত্যের পথে জনতার পাশে</p>
                 </div>
             </a>
 
-            <!-- Search Bar -->
+            <!-- Search Box -->
             <div class="w-full md:w-80 relative">
                 <input type="text" id="search-input" onkeyup="searchNews()" placeholder="সংবাদ খুঁজুন..." 
-                    class="w-full pl-4 pr-10 py-2 border border-sky-400/30 rounded-full text-sm text-white placeholder-slate-300 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 bg-slate-900/75 backdrop-blur-md">
-                <button onclick="searchNews()" class="absolute right-3 top-2.5 text-sky-300 hover:text-red-400">
-                    <i class="fas fa-search"></i>
-                </button>
+                    class="w-full pl-10 pr-4 py-2 rounded-full bg-white/95 text-gray-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500 shadow">
+                <i class="fas fa-search absolute left-3.5 top-2.5 text-gray-500"></i>
             </div>
         </div>
     </header>
 
     <!-- Navigation Categories -->
-    <nav class="bg-gray-900 text-white shadow-md">
-        <div class="max-w-7xl mx-auto px-4 overflow-x-auto no-scrollbar">
-            <ul class="flex space-x-1 py-2 text-sm font-semibold whitespace-nowrap" id="category-menu">
-                <li><button onclick="filterCategory('সর্বশেষ')" class="cat-btn bg-red-600 text-white px-3.5 py-1.5 rounded-md transition">সর্বশেষ</button></li>
-                <li><button onclick="filterCategory('জাতীয়')" class="cat-btn hover:bg-red-600 px-3.5 py-1.5 rounded-md transition">জাতীয়</button></li>
-                <li><button onclick="filterCategory('রাজনীতি')" class="cat-btn hover:bg-red-600 px-3.5 py-1.5 rounded-md transition">রাজনীতি</button></li>
-                <li><button onclick="filterCategory('ইসলামী বিশ্ব')" class="cat-btn hover:bg-red-600 px-3.5 py-1.5 rounded-md transition">ইসলামী বিশ্ব</button></li>
-                <li><button onclick="filterCategory('সারাদেশ')" class="cat-btn hover:bg-red-600 px-3.5 py-1.5 rounded-md transition">সারাদেশ</button></li>
-                <li><button onclick="filterCategory('আন্তর্জাতিক')" class="cat-btn hover:bg-red-600 px-3.5 py-1.5 rounded-md transition">আন্তর্জাতিক</button></li>
-                <li><button onclick="filterCategory('অর্থনীতি')" class="cat-btn hover:bg-red-600 px-3.5 py-1.5 rounded-md transition">অর্থনীতি</button></li>
-                <li><button onclick="filterCategory('খেলাধুলা')" class="cat-btn hover:bg-red-600 px-3.5 py-1.5 rounded-md transition">খেলাধুলা</button></li>
-                <li><button onclick="filterCategory('তথ্যপ্রযুক্তি')" class="cat-btn hover:bg-red-600 px-3.5 py-1.5 rounded-md transition">তথ্যপ্রযুক্তি</button></li>
-                <li><button onclick="filterCategory('সংরক্ষিত')" class="cat-btn hover:bg-amber-600 text-amber-300 hover:text-white px-3.5 py-1.5 rounded-md transition flex items-center gap-1"><i class="fas fa-bookmark"></i> সংরক্ষিত (<span id="bookmark-count-badge">০</span>)</button></li>
-            </ul>
+    <nav class="bg-white border-b border-gray-200 shadow-xs sticky top-[82px] sm:top-[90px] z-30">
+        <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs sm:text-sm font-bold">
+            <button onclick="filterCategory('সর্বশেষ')" class="cat-btn bg-red-600 text-white px-3.5 py-1.5 rounded-full shrink-0 transition">সর্বশেষ</button>
+            <button onclick="filterCategory('জাতীয়')" class="cat-btn hover:bg-red-50 text-gray-800 px-3.5 py-1.5 rounded-full shrink-0 transition">জাতীয়</button>
+            <button onclick="filterCategory('রাজনীতি')" class="cat-btn hover:bg-red-50 text-gray-800 px-3.5 py-1.5 rounded-full shrink-0 transition">রাজনীতি</button>
+            <button onclick="filterCategory('সারাদেশ')" class="cat-btn hover:bg-red-50 text-gray-800 px-3.5 py-1.5 rounded-full shrink-0 transition">সারাদেশ</button>
+            <button onclick="filterCategory('আন্তর্জাতিক')" class="cat-btn hover:bg-red-50 text-gray-800 px-3.5 py-1.5 rounded-full shrink-0 transition">আন্তর্জাতিক</button>
+            <button onclick="filterCategory('খেলাধুলা')" class="cat-btn hover:bg-red-50 text-gray-800 px-3.5 py-1.5 rounded-full shrink-0 transition">খেলাধুলা</button>
+            <button onclick="filterCategory('বিনোদন')" class="cat-btn hover:bg-red-50 text-gray-800 px-3.5 py-1.5 rounded-full shrink-0 transition">বিনোদন</button>
+            <button onclick="filterCategory('তথ্যপ্রযুক্তি')" class="cat-btn hover:bg-red-50 text-gray-800 px-3.5 py-1.5 rounded-full shrink-0 transition">তথ্যপ্রযুক্তি</button>
+            <button onclick="filterCategory('ধর্ম ও জীবন')" class="cat-btn hover:bg-red-50 text-gray-800 px-3.5 py-1.5 rounded-full shrink-0 transition">ধর্ম ও জীবন</button>
+            <button onclick="filterCategory('সংরক্ষিত')" class="cat-btn hover:bg-amber-50 text-amber-800 border border-amber-200 px-3.5 py-1.5 rounded-full shrink-0 transition flex items-center gap-1">
+                <i class="fas fa-bookmark text-amber-600"></i> সংরক্ষিত (<span id="bookmark-count-badge">০</span>)
+            </button>
         </div>
     </nav>
 
     <!-- Breaking News Ticker -->
-    <div class="bg-red-50 border-b border-red-200 py-2 px-4">
-        <div class="max-w-7xl mx-auto flex items-center overflow-hidden">
-            <span class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wider shrink-0 mr-3 flex items-center gap-1.5 shadow-sm">
-                <span class="w-2 h-2 bg-white rounded-full animate-ping"></span> ব্রেকিং নিউজ
+    <div class="bg-gray-900 text-white border-b border-red-600">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <span class="bg-red-600 text-white font-extrabold text-xs sm:text-sm px-3.5 py-2 shrink-0 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> ব্রেকিং নিউজ
             </span>
-            <div class="overflow-hidden w-full relative">
-                <div id="breaking-ticker-text" class="animate-ticker text-sm font-semibold text-gray-900">
-                    • জনপ্রবাহ২৪ ডট কমে আপনাকে স্বাগতম — সত্যের পথে জনতার পাশে • সর্বশেষ সংবাদ জানতে আমাদের সাথেই থাকুন
+            <div class="overflow-hidden py-1.5 px-3 flex-grow">
+                <div id="breaking-ticker-text" class="animate-ticker text-xs sm:text-sm font-semibold text-amber-200">
+                    • জনপ্রবাহ২৪ ডট কমে আপনাকে স্বাগতম — সত্যের পথে জনতার পাশে
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Auto Daily Greeting, Prayer & Sehri-Iftar Schedule Strip -->
-    <section class="max-w-7xl w-full mx-auto px-4 pt-4">
-        <div id="special-event-banner" class="hidden mb-3 bg-gradient-to-r from-red-700 via-amber-600 to-red-800 text-white p-3.5 rounded-2xl shadow-md border border-amber-300/40 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl shrink-0">🌙</span>
-                <div>
-                    <h4 id="special-event-title" class="font-editorial font-bold text-base sm:text-lg leading-tight">ঈদ মোবারক! জনপ্রবাহ২৪-এর পক্ষ থেকে সকল পাঠককে আন্তরিক শুভেচ্ছা</h4>
-                    <p id="special-event-sub" class="text-xs text-amber-100">সত্যের পথে জনতার পাশে — আপনার ও আপনার পরিবারের আনন্দময় ও নিরাপদ সময় কামনা করছি।</p>
-                </div>
+    <!-- Special Event Banner (Controlled from Settings) -->
+    <div id="special-event-banner" class="hidden max-w-7xl mx-auto px-4 pt-4">
+        <div class="bg-gradient-to-r from-red-800 via-red-700 to-amber-800 text-white rounded-2xl p-4 shadow-md border border-amber-400/50 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h3 id="special-event-title" class="font-editorial text-lg sm:text-xl font-bold text-amber-300">ঈদ মোবারক!</h3>
+                <p id="special-event-sub" class="text-xs sm:text-sm text-white/90 mt-0.5">সত্যের পথে জনতার পাশে</p>
             </div>
-            <button onclick="openAutoDailyCard('eid')" class="bg-white text-red-700 hover:bg-amber-100 px-3.5 py-1.5 rounded-xl text-xs font-extrabold shadow transition shrink-0">
-                <i class="fas fa-image mr-1"></i> ঈদ কার্ড ডাউনলোড
+            <button onclick="openAutoDailyCard('eid')" class="bg-amber-400 hover:bg-amber-300 text-gray-950 font-bold text-xs px-3.5 py-2 rounded-xl shadow shrink-0">
+                <i class="fas fa-image mr-1"></i> শুভেচ্ছা কার্ড বানান
             </button>
         </div>
+    </div>
 
-        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-3.5 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
-            <div class="lg:col-span-5 flex items-center justify-between gap-3 bg-gradient-to-r from-slate-900 to-red-950 text-white p-3.5 rounded-xl">
+    <!-- Auto Daily Greeting & Prayer Times Bar -->
+    <section class="max-w-7xl mx-auto px-4 pt-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <div class="lg:col-span-5 bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <div id="auto-greeting-icon" class="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-2xl shrink-0">☀️</div>
+                    <span id="auto-greeting-icon" class="text-3xl">☀️</span>
                     <div>
-                        <div class="flex items-center gap-2">
-                            <h3 id="auto-greeting-title" class="font-editorial font-bold text-lg text-amber-300 leading-tight">শুভ সকাল, বাংলাদেশ!</h3>
-                            <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full text-gray-200">অটো আপডেট</span>
-                        </div>
-                        <p id="auto-greeting-msg" class="text-xs text-gray-200 mt-0.5 line-clamp-2">নতুন সকালের আলোয় আপনার দিনটি হোক সুন্দর, সফল ও কল্যাণময়।</p>
+                        <h3 id="auto-greeting-title" class="font-bold text-sm sm:text-base text-gray-900">শুভ সকাল, বাংলাদেশ!</h3>
+                        <p id="auto-greeting-msg" class="text-xs text-gray-600 line-clamp-2">সত্যের পথে জনতার পাশে থাকতে জনপ্রবাহ২৪-এ স্বাগতম।</p>
                     </div>
                 </div>
-                <button onclick="openAutoDailyCard('greeting')" title="আজকের শুভেচ্ছা কার্ড ডাউনলোড করুন" class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0 shadow transition flex flex-col items-center">
-                    <i class="fas fa-download text-sm"></i>
-                    <span class="text-[10px] mt-0.5">কার্ড</span>
-                </button>
+                <div class="flex flex-col gap-1 shrink-0">
+                    <button onclick="openAutoDailyCard('morning')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg text-[11px] font-bold">☀️ সকাল কার্ড</button>
+                    <button onclick="openAutoDailyCard('night')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-lg text-[11px] font-bold">🌙 রাত কার্ড</button>
+                </div>
             </div>
 
-            <div class="lg:col-span-7 bg-emerald-50/70 border border-emerald-200 rounded-xl p-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
-                        <i class="fas fa-mosque text-emerald-700"></i> আজকের নামাজ ও সেহরি-ইফতারের সময়সূচী (<span id="prayer-city-label">ঢাকা ও পার্শ্ববর্তী এলাকা</span>)
-                    </span>
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="openAutoDailyCard('prayer')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-sm transition flex items-center gap-1">
-                            <i class="fas fa-image"></i> সময়সূচী কার্ড
-                        </button>
-                        <button onclick="openAutoDailyCard('night')" class="bg-indigo-900 hover:bg-indigo-950 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-sm transition flex items-center gap-1">
-                            <i class="fas fa-moon"></i> শুভরাত্রি কার্ড
-                        </button>
-                    </div>
+            <div class="lg:col-span-7 bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg"><i class="fas fa-mosque mr-1"></i> নামাজ:</span>
+                    <span class="bg-gray-50 px-2 py-1 rounded border">ফজর: <strong id="pt-fajr">০৫:০২</strong></span>
+                    <span class="bg-gray-50 px-2 py-1 rounded border">সূর্যোদয়: <strong id="pt-sunrise">০৬:১৮</strong></span>
+                    <span class="bg-gray-50 px-2 py-1 rounded border">যোহর: <strong id="pt-dhuhr">১১:৫২</strong></span>
+                    <span class="bg-gray-50 px-2 py-1 rounded border">আসর: <strong id="pt-asr">০৩:৩৫</strong></span>
+                    <span class="bg-red-50 text-red-800 px-2 py-1 rounded border border-red-200 font-bold">মাগরিব: <strong id="pt-maghrib">০৫:১১</strong></span>
+                    <span class="bg-gray-50 px-2 py-1 rounded border">এশা: <strong id="pt-isha">০৬:২৮</strong></span>
                 </div>
-                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center text-xs">
-                    <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100 shadow-xs">
-                        <div class="text-[10px] text-gray-500 font-semibold">সেহরি শেষ / ফজর</div>
-                        <div id="pt-fajr" class="font-extrabold text-emerald-800">০৫:০২</div>
-                    </div>
-                    <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100 shadow-xs">
-                        <div class="text-[10px] text-gray-500 font-semibold">যোহর</div>
-                        <div id="pt-dhuhr" class="font-extrabold text-gray-900">১১:৫২</div>
-                    </div>
-                    <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100 shadow-xs">
-                        <div class="text-[10px] text-gray-500 font-semibold">আসর</div>
-                        <div id="pt-asr" class="font-extrabold text-gray-900">০৩:৩৫</div>
-                    </div>
-                    <div class="bg-red-50 rounded-lg py-1.5 px-1 border border-red-200 shadow-xs">
-                        <div class="text-[10px] text-red-700 font-bold">মাগরিব / ইফতার</div>
-                        <div id="pt-maghrib" class="font-extrabold text-red-700">০৫:১১</div>
-                    </div>
-                    <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100 shadow-xs">
-                        <div class="text-[10px] text-gray-500 font-semibold">এশা</div>
-                        <div id="pt-isha" class="font-extrabold text-gray-900">০৬:২৮</div>
-                    </div>
-                    <div class="bg-amber-50 rounded-lg py-1.5 px-1 border border-amber-200 shadow-xs">
-                        <div class="text-[10px] text-amber-800 font-semibold">সূর্যোদয়</div>
-                        <div id="pt-sunrise" class="font-extrabold text-amber-900">০৬:১৮</div>
-                    </div>
-                </div>
+                <button onclick="openAutoDailyCard('prayer')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-xl text-xs font-bold shrink-0">
+                    <i class="fas fa-image mr-1"></i> সময়সূচী কার্ড
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- Main Content Area -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-gray-200 pb-2 mb-4">
-            <h2 id="section-title" class="text-xl sm:text-2xl font-bold text-black flex items-center gap-2">
+    <!-- Main News Container -->
+    <main class="max-w-7xl mx-auto px-4 py-5 flex-grow w-full">
+        <!-- Saradesh Division/District Quick Filter -->
+        <div id="saradesh-filter-bar" class="hidden mb-4 bg-white p-3 rounded-xl border border-gray-200 flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-bold text-gray-700 mr-1"><i class="fas fa-map-marker-alt text-red-600"></i> বিভাগ/জেলা:</span>
+            <button onclick="setDistrictFilter('')" class="dist-btn bg-red-600 text-white px-2.5 py-1 rounded-lg font-bold">সব জেলা</button>
+            <button onclick="setDistrictFilter('বরিশাল')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">বরিশাল</button>
+            <button onclick="setDistrictFilter('বাকেরগঞ্জ')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">বাকেরগঞ্জ</button>
+            <button onclick="setDistrictFilter('ঢাকা')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">ঢাকা</button>
+            <button onclick="setDistrictFilter('চট্টগ্রাম')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">চট্টগ্রাম</button>
+            <button onclick="setDistrictFilter('খুলনা')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">খুলনা</button>
+            <button onclick="setDistrictFilter('রাজশাহী')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">রাজশাহী</button>
+            <button onclick="setDistrictFilter('সিলেট')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">সিলেট</button>
+            <button onclick="setDistrictFilter('রংপুর')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">রংপুর</button>
+            <button onclick="setDistrictFilter('ময়মনসিংহ')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">ময়মনসিংহ</button>
+        </div>
+
+        <div class="flex items-center justify-between mb-4">
+            <h2 id="section-title" class="text-xl sm:text-2xl font-extrabold text-gray-900 flex items-center gap-2">
                 <span class="w-3 h-6 bg-red-600 inline-block rounded-sm"></span> সর্বশেষ সংবাদ
             </h2>
-            <span id="news-count" class="text-xs font-semibold text-gray-600 bg-gray-200 px-2.5 py-1 rounded-full">০ টি সংবাদ</span>
+            <span id="news-count" class="text-xs font-bold bg-gray-200 text-gray-800 px-3 py-1 rounded-full">০ টি সংবাদ</span>
         </div>
 
-        <!-- District / Division Quick Filter Bar (Visible on Saradesh or via toggle) -->
-        <div id="saradesh-filter-bar" class="hidden mb-5 bg-white p-3 rounded-xl border border-gray-200 shadow-xs">
-            <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <span class="font-bold text-red-600 mr-1"><i class="fas fa-map-marker-alt"></i> বিভাগ/জেলা ফিল্টার:</span>
-                <button onclick="setDistrictFilter('')" class="dist-btn bg-red-600 text-white px-2.5 py-1 rounded-lg font-bold">সব জেলা</button>
-                <button onclick="setDistrictFilter('ঢাকা')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">ঢাকা</button>
-                <button onclick="setDistrictFilter('বরিশাল')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">বরিশাল</button>
-                <button onclick="setDistrictFilter('বাকেরগঞ্জ')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">বাকেরগঞ্জ</button>
-                <button onclick="setDistrictFilter('চট্টগ্রাম')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">চট্টগ্রাম</button>
-                <button onclick="setDistrictFilter('রাজশাহী')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">রাজশাহী</button>
-                <button onclick="setDistrictFilter('খুলনা')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">খুলনা</button>
-                <button onclick="setDistrictFilter('সিলেট')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">সিলেট</button>
-                <button onclick="setDistrictFilter('রংপুর')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">রংপুর</button>
-                <button onclick="setDistrictFilter('ময়মনসিংহ')" class="dist-btn bg-gray-100 hover:bg-red-100 text-gray-800 px-2.5 py-1 rounded-lg font-semibold">ময়মনসিংহ</button>
-            </div>
-        </div>
+        <!-- Lead News Section -->
+        <div id="lead-news-container" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6"></div>
 
-        <!-- Lead News Grid -->
-        <div id="lead-news-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6"></div>
-
-        <!-- Dynamic Sponsor / Ad Slot 1 (Below Lead News) -->
+        <!-- Home Ad Banner Slot -->
         <div id="home-ad-slot" class="mb-6"></div>
 
         <!-- Regular News Grid -->
-        <div id="news-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="news-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-        <!-- Load More Pagination Button (Saves Firestore Reads & Keeps UI Fast) -->
+        <!-- Load More Pagination Button -->
         <div id="load-more-container" class="hidden text-center mt-8">
-            <button onclick="loadMoreNews()" class="bg-gray-900 hover:bg-red-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-md transition inline-flex items-center gap-2">
-                <i class="fas fa-plus-circle"></i> আরও সংবাদ দেখুন (<span id="remaining-news-count">০</span> টি বাকি)
+            <button onclick="loadMoreNews()" class="bg-gray-900 hover:bg-red-600 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md transition inline-flex items-center gap-2">
+                <i class="fas fa-plus-circle"></i> আরও সংবাদ লোড করুন (আরও <span id="remaining-news-count">০</span> টি)
             </button>
         </div>
 
-        <!-- Most Read / Trending Strip (Zero Extra Firebase Reads) -->
-        <section id="most-read-section" class="mt-10 bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-xs">
-            <div class="flex items-center justify-between border-b border-gray-200 pb-2.5 mb-4">
-                <h3 class="text-base sm:text-lg font-extrabold text-gray-900 flex items-center gap-2">
-                    <span class="w-2.5 h-5 bg-red-600 rounded-xs inline-block"></span> সর্বাধিক পঠিত সংবাদ (ট্রেন্ডিং)
-                </h3>
-                <span class="text-[11px] font-semibold text-red-600">পাঠকদের পছন্দের শীর্ষে</span>
-            </div>
-            <div id="most-read-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
-        </section>
-
         <!-- Empty State -->
-        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-xl border border-gray-200 shadow-sm">
-            <i class="far fa-newspaper text-5xl text-gray-300 mb-3"></i>
-            <h3 class="text-lg font-bold text-gray-700">কোনো সংবাদ পাওয়া যায়নি</h3>
-            <p class="text-sm text-gray-500 mt-1">অন্য কোনো ক্যাটাগরি নির্বাচন করুন অথবা নতুন সংবাদ পোস্ট করুন।</p>
+        <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-gray-200">
+            <i class="far fa-newspaper text-4xl text-gray-400 mb-3"></i>
+            <p class="text-gray-600 font-bold">কোনো সংবাদ পাওয়া যায়নি।</p>
         </div>
+
+        <!-- Most Read Section -->
+        <section class="mt-10 bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-xs">
+            <h3 class="text-lg font-extrabold text-gray-900 mb-3 flex items-center gap-2">
+                <i class="fas fa-fire text-red-600"></i> সর্বাধিক পঠিত সংবাদ
+            </h3>
+            <div id="most-read-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-black text-gray-300 border-t-4 border-red-600 mt-12">
-        <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer class="bg-gray-950 text-gray-300 border-t-4 border-red-600 mt-10">
+        <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
             <div>
-                <div class="flex items-center gap-2 mb-3">
-                    <span class="font-masthead text-3xl text-white">জনপ্রবাহ<span class="text-red-600 font-sans font-black">২৪</span></span>
+                <h3 class="font-masthead text-3xl text-white mb-1">জনপ্রবাহ<span class="text-red-500">২৪</span></h3>
+                <p class="text-xs text-gray-400 leading-relaxed">সত্যের পথে জনতার পাশে — বস্তুনিষ্ঠ ও নিরপেক্ষ সংবাদ পরিবেশনে প্রতিশ্রুতিবদ্ধ একটি আধুনিক অনলাইন নিউজ পোর্টাল।</p>
+                <div class="mt-3 inline-flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs">
+                    <i class="fas fa-users text-red-400"></i> সর্বমোট পাঠক ভিজিট: <strong id="footer-site-visitors" class="text-white">০</strong> জন
                 </div>
-                <p id="footer-about-text" class="text-sm text-gray-400 leading-relaxed">
-                    "সত্যের পথে জনতার পাশে" — বস্তুনিষ্ঠ ও নিরপেক্ষ সংবাদ পরিবেশনে প্রতিশ্রুতিবদ্ধ একটি আধুনিক অনলাইন নিউজ পোর্টাল।
-                </p>
             </div>
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 border-l-4 border-red-600 pl-2">গুরুত্বপূর্ণ বিভাগ</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="#" onclick="filterCategory('জাতীয়'); return false;" class="hover:text-red-500 transition">জাতীয় সংবাদ</a></li>
-                    <li><a href="#" onclick="filterCategory('রাজনীতি'); return false;" class="hover:text-red-500 transition">রাজনীতি</a></li>
-                    <li><a href="#" onclick="filterCategory('ইসলামী বিশ্ব'); return false;" class="hover:text-red-500 transition">ইসলামী বিশ্ব</a></li>
-                    <li><a href="#" onclick="filterCategory('সারাদেশ'); return false;" class="hover:text-red-500 transition">সারাদেশ</a></li>
-                </ul>
+            <div class="space-y-1.5 text-xs">
+                <h4 class="font-bold text-white text-sm mb-2">সম্পাদকীয় ও যোগাযোগ</h4>
+                <p><i class="fas fa-user-tie text-red-500 mr-1.5"></i> সম্পাদক ও প্রকাশক: <strong id="footer-editor" class="text-white">এইচ এম জাহিদ রায়হান</strong></p>
+                <p><i class="fas fa-map-marker-alt text-red-500 mr-1.5"></i> কার্যালয়: <span id="footer-address">সদর রোড, বাকেরগঞ্জ, বরিশাল</span></p>
+                <p><i class="fas fa-envelope text-red-500 mr-1.5"></i> ইমেইল: <span id="footer-email">news@jonoprobaho24.com</span></p>
             </div>
-            <div>
-                <h4 class="text-white font-bold text-base mb-3 border-l-4 border-red-600 pl-2">সম্পাদকীয় ও যোগাযোগ</h4>
-                <p class="text-sm text-gray-400">সম্পাদক ও প্রকাশক: <strong id="footer-editor" class="text-white">এইচ এম জাহিদ রায়হান</strong></p>
-                <p class="text-sm text-gray-400 mt-1">কার্যালয়: <span id="footer-address">সদর রোড, বাকেরগঞ্জ, বরিশাল</span></p>
-                <p class="text-sm text-gray-400 mt-1">ইমেইল: <span id="footer-email">news@jonoprobaho24.com</span></p>
+            <div class="space-y-2 text-xs">
+                <h4 class="font-bold text-white text-sm mb-2">আমাদের সাথে যুক্ত থাকুন</h4>
+                <div class="flex flex-wrap gap-2">
+                    <a href="https://www.facebook.com/jonoprobaho24" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg font-bold"><i class="fab fa-facebook-f mr-1"></i> ফেসবুক</a>
+                    <a href="https://www.youtube.com/@jonoprobaho24" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg font-bold"><i class="fab fa-youtube mr-1"></i> ইউটিউব</a>
+                </div>
+                <p class="text-[11px] text-gray-500 pt-2">© সর্বস্বত্ব সংরক্ষিত — জনপ্রবাহ২৪ ডট কম</p>
             </div>
-        </div>
-        <div class="bg-gray-950 py-3 px-4 text-center text-xs text-gray-500 border-t border-gray-800 flex flex-wrap justify-center items-center gap-3">
-            <span>© ২০২৬ জনপ্রবাহ২৪ (Jonoprobaho24.com) | সর্বস্বত্ব সংরক্ষিত।</span>
-            <span class="text-gray-700">|</span>
-            <span class="text-gray-300 font-semibold"><i class="fas fa-chart-bar text-red-500 mr-1"></i> সর্বমোট পাঠক ভিজিট: <span id="footer-site-visitors" class="text-white">০</span> জন</span>
         </div>
     </footer>
 
-    <!-- Full News Reading Modal -->
-    <div id="read-modal" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-        <div class="bg-white rounded-xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
-            <button onclick="closeReadModal()" class="sticky top-3 float-right mr-3 mt-3 bg-red-600 hover:bg-red-700 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg z-10">
+    <!-- Full News Read Modal -->
+    <div id="read-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+            <button onclick="closeReadModal()" class="sticky top-0 float-right bg-gray-900 hover:bg-red-600 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg z-20 transition">
                 <i class="fas fa-times"></i>
             </button>
-            <div id="modal-news-content" class="p-5 sm:p-8"></div>
+            <div id="modal-news-content"></div>
         </div>
     </div>
 
     <!-- Admin Post / Edit News Modal -->
-    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl relative my-auto border border-gray-200">
-            <div class="bg-gradient-to-r from-gray-950 via-gray-900 to-red-950 text-white px-5 sm:px-6 py-4 flex justify-between items-center border-b-2 border-red-600">
-                <h3 id="admin-modal-heading" class="text-lg sm:text-xl font-bold flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center text-sm shadow"><i class="fas fa-pen-nib"></i></span>
+    <div id="admin-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 id="admin-modal-heading" class="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center text-sm shadow"><i class="fas fa-pen-nib"></i></span>
                     <span>নতুন সংবাদ প্রকাশ করুন</span>
                 </h3>
-                <button onclick="closeAdminModal()" class="text-gray-300 hover:text-white bg-white/10 hover:bg-red-600 w-8 h-8 rounded-full flex items-center justify-center transition">
+                <button onclick="closeAdminModal()" class="text-gray-500 hover:text-red-600 text-xl p-1">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="post-news-form" onsubmit="handlePostNews(event)" class="p-5 sm:p-6 space-y-4">
+
+            <form id="post-news-form" onsubmit="handlePostNews(event)" class="space-y-4">
                 <input type="hidden" id="edit-news-id" value="">
-                <div id="admin-password-wrapper" class="bg-red-50/70 p-3.5 rounded-xl border border-red-200">
-                    <label class="block text-xs font-bold text-red-800 uppercase tracking-wide mb-1.5"><i class="fas fa-key mr-1"></i> অ্যাডমিন / প্রতিনিধি পাসওয়ার্ড * (একবার দিলেই সেভ থাকবে)</label>
-                    <input type="password" id="admin-password" onkeyup="autoFillReporterName()" placeholder="আপনার নির্ধারিত পাসওয়ার্ড লিখুন" 
-                        class="smart-input w-full px-3.5 py-2.5 border border-red-300 rounded-xl focus:outline-none text-sm font-semibold">
+
+                <div id="admin-password-wrapper">
+                    <label class="block text-sm font-bold text-gray-800 mb-1">অ্যাডমিন / প্রতিনিধি পাসওয়ার্ড *</label>
+                    <input type="password" id="admin-password" oninput="autoFillReporterName()" placeholder="পাসওয়ার্ড দিন (ডিফল্ট: 2424)" 
+                        class="smart-input w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none text-sm">
                 </div>
-                <p id="detected-role-badge" class="hidden text-xs font-bold text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-lg"></p>
+                <div id="detected-role-badge" class="hidden text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl font-bold"></div>
+
                 <div>
-                    <label class="block text-sm font-bold text-gray-800 mb-1.5"><i class="fas fa-heading text-red-600 mr-1"></i> সংবাদের শিরোনাম *</label>
-                    <input type="text" id="news-title" required placeholder="সংবাদের আকর্ষণীয় শিরোনাম লিখুন..." 
-                        class="smart-input font-editorial w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none text-base font-bold text-gray-900">
+                    <label class="block text-sm font-bold text-gray-800 mb-1">সংবাদের শিরোনাম *</label>
+                    <input type="text" id="news-title" required placeholder="আকর্ষণীয় শিরোনাম লিখুন..." 
+                        class="smart-input w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none text-sm font-bold">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-sm font-bold text-gray-800 mb-1.5"><i class="fas fa-layer-group text-red-600 mr-1"></i> ক্যাটাগরি *</label>
+                        <label class="block text-sm font-bold text-gray-800 mb-1">বিভাগ / ক্যাটাগরি *</label>
                         <select id="news-category" class="smart-input w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none text-sm font-semibold">
                             <option value="জাতীয়">জাতীয়</option>
                             <option value="রাজনীতি">রাজনীতি</option>
-                            <option value="ইসলামী বিশ্ব">ইসলামী বিশ্ব</option>
                             <option value="সারাদেশ">সারাদেশ</option>
                             <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
-                            <option value="অর্থনীতি">অর্থনীতি</option>
                             <option value="খেলাধুলা">খেলাধুলা</option>
+                            <option value="বিনোদন">বিনোদন</option>
                             <option value="তথ্যপ্রযুক্তি">তথ্যপ্রযুক্তি</option>
+                            <option value="ধর্ম ও জীবন">ধর্ম ও জীবন</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-gray-800 mb-1.5"><i class="fas fa-user-edit text-red-600 mr-1"></i> প্রতিবেদক / প্রতিনিধি</label>
-                        <input type="text" id="news-reporter" value="নিজস্ব প্রতিবেদক" placeholder="প্রতিবেদকের নাম ও এলাকা" 
-                            class="smart-input w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none text-sm font-semibold">
+                        <label class="block text-sm font-bold text-gray-800 mb-1">প্রতিবেদকের নাম</label>
+                        <input type="text" id="news-reporter" value="নিজস্ব প্রতিবেদক" placeholder="নিজস্ব প্রতিবেদক" 
+                            class="smart-input w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none text-sm">
                     </div>
                 </div>
-                
+
                 <div>
-                    <label class="block text-sm font-bold text-gray-800 mb-1.5"><i class="fas fa-image text-red-600 mr-1"></i> সংবাদের ছবি (গ্যালারি থেকে সিলেক্ট করুন)</label>
+                    <label class="block text-sm font-bold text-gray-800 mb-1"><i class="fas fa-image text-red-600 mr-1"></i> সংবাদের ছবি নির্বাচন করুন</label>
                     <input type="file" id="news-image-file" accept="image/*" onchange="previewSelectedImage(event)" class="hidden">
                     <button type="button" onclick="triggerGalleryPicker('news-image-file')" 
-                        class="w-full py-3 px-4 bg-gradient-to-r from-red-50 to-orange-50 hover:from-red-100 hover:to-orange-100 border-2 border-dashed border-red-400 rounded-xl text-sm font-bold text-red-600 flex items-center justify-center gap-2 transition cursor-pointer shadow-sm">
-                        <i class="fas fa-cloud-upload-alt text-lg"></i> গ্যালারি থেকে ছবি নির্বাচন করুন
+                        class="w-full py-2.5 px-4 bg-gray-100 hover:bg-gray-200 border border-dashed border-gray-400 rounded-xl text-xs font-bold text-gray-800 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fas fa-cloud-upload-alt text-red-600 text-base"></i> গ্যালারি থেকে ছবি বাছাই করুন
                     </button>
                     <p id="news-img-status" class="hidden text-xs font-bold mt-1.5"></p>
-                    <div id="image-preview-box" class="hidden mt-2.5 relative bg-gray-900 rounded-xl overflow-hidden border-2 border-gray-200 shadow-inner">
-                        <img id="image-preview-img" src="" class="h-44 w-full object-contain mx-auto">
-                        <button type="button" onclick="clearSelectedImage()" class="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white rounded-full w-7 h-7 text-xs flex items-center justify-center shadow-md">
-                            <i class="fas fa-times"></i>
-                        </button>
+                    <div id="image-preview-box" class="hidden relative mt-2 rounded-xl overflow-hidden border border-gray-300 bg-gray-900">
+                        <button type="button" onclick="clearSelectedImage()" class="absolute top-2 right-2 bg-red-600 text-white w-7 h-7 rounded-full text-xs flex items-center justify-center shadow">✕</button>
+                        <img id="image-preview-img" src="" class="w-full max-h-48 object-contain mx-auto">
                     </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-800 mb-1.5"><i class="fab fa-youtube text-red-600 mr-1"></i> ইউটিউব ভিডিও লিংক (ঐচ্ছিক - ভিডিও সংবাদের জন্য)</label>
+                    <input type="url" id="news-video-url" placeholder="https://www.youtube.com/watch?v=... (ভিডিও না থাকলে ফাঁকা রাখুন)" 
+                        class="smart-input w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none text-xs font-semibold">
                 </div>
 
                 <div>
@@ -714,6 +680,11 @@
                                 <button type="button" onclick="addNewSponsorAd()" class="bg-blue-700 hover:bg-blue-800 text-white px-3.5 py-1.5 rounded-lg font-bold shrink-0">যুক্ত</button>
                             </div>
                         </div>
+                        <div id="ad-live-preview-box" class="hidden relative bg-white rounded-xl border border-blue-300 overflow-hidden shadow-xs mt-1">
+                            <span class="absolute top-1.5 left-2 bg-blue-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">ব্যানার প্রিভিউ (ওয়েবসাইটে এভাবে দেখাবে)</span>
+                            <button type="button" onclick="clearPendingAdBanner()" class="absolute top-1.5 right-2 bg-red-600 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center shadow"><i class="fas fa-times"></i></button>
+                            <img id="ad-live-preview-img" src="" class="w-full max-h-32 object-cover">
+                        </div>
                     </div>
                     <div id="ad-list-container" class="space-y-1.5 max-h-36 overflow-y-auto text-xs"></div>
                 </div>
@@ -809,13 +780,45 @@
                     <label class="block font-bold text-gray-700 mb-1">শিরোনাম (প্রথম অংশ হাইলাইট, বাকি অংশ মূল শিরোনাম রঙে দেখাবে):</label>
                     <input type="text" id="pc-edit-title" oninput="redrawActivePhotoCard()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-bold text-gray-900">
                 </div>
+                <!-- Image Zoom & Vertical Pan Controls -->
+                <div class="grid grid-cols-2 gap-2 pt-1 border-t border-gray-200">
+                    <div>
+                        <label class="flex justify-between text-[11px] font-bold text-gray-700"><span>ছবি জুম:</span><span id="pc-zoom-val">১০০%</span></label>
+                        <input type="range" id="pc-img-zoom" min="100" max="170" value="100" oninput="redrawActivePhotoCard()" class="w-full accent-red-600 h-1.5 cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="flex justify-between text-[11px] font-bold text-gray-700"><span>উপরে-নিচে সরান:</span><span id="pc-pan-val">০</span></label>
+                        <input type="range" id="pc-img-pan-y" min="-150" max="150" value="0" oninput="redrawActivePhotoCard()" class="w-full accent-red-600 h-1.5 cursor-pointer">
+                    </div>
+                </div>
+                <!-- Direct Ad Banner Upload Inside Photo Card Studio -->
+                <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold text-amber-950 flex items-center gap-1">
+                            <i class="fas fa-ad text-red-600"></i> ফটো কার্ডে বিজ্ঞাপন ব্যানার (ঐচ্ছিক):
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <input type="file" id="pc-ad-banner-file" accept="image/*" onchange="handlePhotoCardAdUpload(event)" class="hidden">
+                            <button type="button" onclick="triggerGalleryPicker('pc-ad-banner-file')" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-xs transition">
+                                <i class="fas fa-upload mr-1"></i> ব্যানার দিন
+                            </button>
+                            <button type="button" id="pc-ad-clear-btn" onclick="clearPhotoCardAdBanner()" class="hidden bg-gray-800 hover:bg-black text-white px-2 py-1 rounded-lg text-[11px] font-bold" title="বিজ্ঞাপন ব্যানার সরান">✕</button>
+                        </div>
+                    </div>
+                    <p id="pc-ad-status-text" class="text-[10px] text-amber-800 mt-1">ব্যানার দিলে ফটো কার্ডের নিচে আলাদা স্পন্সর ফ্রেমে যুক্ত হবে।</p>
+                </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-2.5">
-                <p class="text-[11px] text-gray-500 text-center sm:text-left">১০৮০×১০৮০ পিক্সেল (ফেসবুক ও ইনস্টাগ্রামের জন্য উপযুক্ত)</p>
-                <button onclick="downloadPhotoCard()" class="w-full sm:w-auto px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-                    <i class="fas fa-download"></i> ফটো কার্ড ডাউনলোড করুন
-                </button>
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p id="pc-dimension-label" class="text-[11px] text-gray-500 text-center sm:text-left">১০৮০×১০৮০ পিক্সেল</p>
+                <div class="flex w-full sm:w-auto gap-2">
+                    <button onclick="sharePhotoCardDirect()" class="flex-1 sm:flex-initial px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
+                        <i class="fas fa-share-alt"></i> শেয়ার
+                    </button>
+                    <button onclick="downloadPhotoCard()" class="flex-1 sm:flex-initial px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fas fa-download"></i> ডাউনলোড
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -866,6 +869,23 @@
         let savedAuthSession = null;
         let autoOpenedTargetId = null;
         let autoOpenedTargetTitle = '';
+
+        window.toggleDarkMode = function() {
+            const isDark = document.body.classList.toggle('dark-reading-mode');
+            try { localStorage.setItem('jp24_dark_mode', isDark ? '1' : '0'); } catch (e) {}
+            const btn = document.getElementById('dark-mode-toggle-btn');
+            if (btn) btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+
+        (function initDarkModePref() {
+            try {
+                if (localStorage.getItem('jp24_dark_mode') === '1') {
+                    document.body.classList.add('dark-reading-mode');
+                    const btn = document.getElementById('dark-mode-toggle-btn');
+                    if (btn) btn.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            } catch (e) {}
+        })();
 
         window.triggerPwaInstall = async function() {
             if (deferredPwaPrompt) {
@@ -1189,7 +1209,11 @@
 
         function listenToNews() {
             if (!db || !fbOps) return;
-            const q = fbOps.collection(db, 'jp24_articles');
+            const q = fbOps.query(
+                fbOps.collection(db, 'jp24_articles'),
+                fbOps.orderBy('timestamp', 'desc'),
+                fbOps.limit(40)
+            );
             fbOps.onSnapshot(q, (snapshot) => {
                 const fetched = [];
                 snapshot.forEach((docSnap) => {
@@ -1583,6 +1607,14 @@
             const readMins = Math.max(1, Math.ceil(wordCount / 180));
             const relatedList = allNews.filter(n => n.id !== id && n.category === news.category).slice(0, 3);
             const articleAdHtml = buildSponsorAdBannerHtml('article');
+            const ytEmbedId = extractYouTubeId(news.videoUrl || '');
+            const videoEmbedHtml = ytEmbedId ? `
+                <div class="rounded-xl overflow-hidden border border-red-200 bg-black shadow-sm">
+                    <div class="relative w-full" style="padding-top: 56.25%;">
+                        <iframe src="https://www.youtube.com/embed/${ytEmbedId}" title="Video News" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="absolute inset-0 w-full h-full"></iframe>
+                    </div>
+                </div>
+            ` : '';
 
             const commentsHtml = comments.length === 0
                 ? `<p class="text-xs text-gray-400 italic py-2">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনিই করুন!</p>`
@@ -1642,10 +1674,21 @@
                         <img src="${news.image}" onerror="this.src='https://placehold.co/800x450/111827/ffffff?text=Jonoprobaho24'" class="w-full max-h-[450px] object-contain mx-auto">
                     </div>
 
+                    ${videoEmbedHtml}
+
                     ${articleAdHtml}
 
                     <div id="article-body-text" style="font-size: ${articleFontSizePx}px;" class="text-gray-800 leading-relaxed whitespace-pre-line font-normal">
                         ${news.content}
+                    </div>
+
+                    <!-- Follow Channel Banner -->
+                    <div class="bg-gradient-to-r from-slate-900 to-red-950 text-white rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold flex items-center gap-2"><i class="fas fa-bell text-amber-400"></i> প্রতি মুহূর্তের সর্বশেষ সংবাদ পেতে যুক্ত থাকুন:</span>
+                        <div class="flex items-center gap-2">
+                            <a href="https://www.facebook.com/jonoprobaho24" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded-lg font-bold"><i class="fab fa-facebook-f mr-1"></i> ফেসবুক পেজ</a>
+                            <a href="https://www.youtube.com/@jonoprobaho24" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded-lg font-bold"><i class="fab fa-youtube mr-1"></i> ইউটিউব</a>
+                        </div>
                     </div>
 
                     <!-- Direct Copyable Article URL Box -->
@@ -1918,6 +1961,7 @@
             document.getElementById('news-title').value = news.title || '';
             document.getElementById('news-category').value = news.category || 'জাতীয়';
             document.getElementById('news-reporter').value = news.reporter || 'নিজস্ব প্রতিবেদক';
+            document.getElementById('news-video-url').value = news.videoUrl || '';
             document.getElementById('news-content').value = news.content || '';
             document.getElementById('news-breaking').checked = Boolean(news.isBreaking);
 
@@ -1989,6 +2033,7 @@
             const title = document.getElementById('news-title').value.trim();
             const category = document.getElementById('news-category').value;
             const reporter = document.getElementById('news-reporter').value.trim() || 'নিজস্ব প্রতিবেদক';
+            const videoUrl = (document.getElementById('news-video-url')?.value || '').trim();
             const content = document.getElementById('news-content').value.trim();
             const isBreaking = document.getElementById('news-breaking').checked;
             const defaultBanner = `https://placehold.co/800x450/0f172a/ffffff?text=Jonoprobaho24+News`;
@@ -1998,12 +2043,12 @@
                 if (editId) {
                     const idx = allNews.findIndex(n => n.id === editId);
                     if (idx !== -1) {
-                        allNews[idx] = { ...allNews[idx], title, category, reporter, content, isBreaking, image };
+                        allNews[idx] = { ...allNews[idx], title, category, reporter, videoUrl, content, isBreaking, image };
                     }
                     saveLocalNews(allNews);
                     if (db && fbOps && !editId.startsWith('sample-')) {
                         await fbOps.updateDoc(fbOps.doc(db, 'jp24_articles', editId), {
-                            title, category, reporter, content, isBreaking, image
+                            title, category, reporter, videoUrl, content, isBreaking, image
                         });
                     }
                     showToast('সংবাদ সফলভাবে আপডেট হয়েছে!');
@@ -2012,6 +2057,7 @@
                         title,
                         category,
                         reporter,
+                        videoUrl,
                         content,
                         isBreaking,
                         image,
@@ -2102,10 +2148,16 @@
             const file = event.target.files[0];
             if (!file) return;
             const lbl = document.getElementById('ad-upload-label');
+            const prevBox = document.getElementById('ad-live-preview-box');
+            const prevImg = document.getElementById('ad-live-preview-img');
             if (lbl) lbl.innerText = 'আপলোড হচ্ছে...';
             try {
                 const compressed = await compressImageToDataUrl(file, 960, 0.82);
                 pendingAdBannerUrl = compressed;
+                if (prevImg && prevBox) {
+                    prevImg.src = compressed;
+                    prevBox.classList.remove('hidden');
+                }
                 if (lbl) lbl.innerText = 'ছবি প্রস্তুত (ক্লাউডে যাচ্ছে...)';
 
                 const formData = new FormData();
@@ -2114,11 +2166,22 @@
                 const json = await res.json();
                 if (json && json.success && json.data && json.data.url) {
                     pendingAdBannerUrl = json.data.url;
+                    if (prevImg) prevImg.src = json.data.url;
                     if (lbl) lbl.innerText = 'ব্যানার আপলোড সম্পন্ন!';
                 }
             } catch (e) {
                 if (lbl) lbl.innerText = 'ছবি সংযুক্ত হয়েছে';
             }
+        };
+
+        window.clearPendingAdBanner = function() {
+            pendingAdBannerUrl = '';
+            const fileInput = document.getElementById('ad-banner-file');
+            if (fileInput) fileInput.value = '';
+            const prevBox = document.getElementById('ad-live-preview-box');
+            if (prevBox) prevBox.classList.add('hidden');
+            const lbl = document.getElementById('ad-upload-label');
+            if (lbl) lbl.innerText = 'ব্যানার ছবি (ঐচ্ছিক)';
         };
 
         window.addNewSponsorAd = function() {
@@ -2145,9 +2208,7 @@
             document.getElementById('ad-sponsor-title').value = '';
             document.getElementById('ad-sponsor-desc').value = '';
             document.getElementById('ad-sponsor-link').value = '';
-            pendingAdBannerUrl = '';
-            const lbl = document.getElementById('ad-upload-label');
-            if (lbl) lbl.innerText = 'ব্যানার ছবি (ঐচ্ছিক)';
+            clearPendingAdBanner();
 
             renderAdminAdList();
             renderSponsorAds();
@@ -2560,7 +2621,67 @@
 
         let activeCardNews = null;
         let activeCardImage = null;
+        let activeCardAdImage = null;
         let selectedPhotoCardDesign = 1;
+
+        function extractYouTubeId(url) {
+            if (!url) return '';
+            const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+            return m ? m[1] : '';
+        }
+
+        function loadSavedPhotoCardAd() {
+            try {
+                const savedAdData = localStorage.getItem('jp24_pc_ad_banner');
+                if (savedAdData) {
+                    const img = new Image();
+                    img.onload = function() {
+                        activeCardAdImage = img;
+                        const clearBtn = document.getElementById('pc-ad-clear-btn');
+                        const statusTxt = document.getElementById('pc-ad-status-text');
+                        if (clearBtn) clearBtn.classList.remove('hidden');
+                        if (statusTxt) statusTxt.innerText = 'বিজ্ঞাপন ব্যানার সংযুক্ত আছে (কার্ডের নিচে দেখাবে)।';
+                        redrawActivePhotoCard();
+                    };
+                    img.src = savedAdData;
+                }
+            } catch (e) {}
+        }
+
+        window.handlePhotoCardAdUpload = async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const compressedAd = await compressImageToDataUrl(file, 1080, 0.86);
+                try { localStorage.setItem('jp24_pc_ad_banner', compressedAd); } catch (e) {}
+                const img = new Image();
+                img.onload = function() {
+                    activeCardAdImage = img;
+                    const clearBtn = document.getElementById('pc-ad-clear-btn');
+                    const statusTxt = document.getElementById('pc-ad-status-text');
+                    if (clearBtn) clearBtn.classList.remove('hidden');
+                    if (statusTxt) statusTxt.innerText = 'বিজ্ঞাপন ব্যানার যুক্ত হয়েছে!';
+                    redrawActivePhotoCard();
+                    showToast('ফটো কার্ডে বিজ্ঞাপন ব্যানার যুক্ত হয়েছে!');
+                };
+                img.src = compressedAd;
+            } catch (e) {
+                showToast('বিজ্ঞাপন ব্যানার লোড করা যায়নি!');
+            }
+        };
+
+        window.clearPhotoCardAdBanner = function() {
+            activeCardAdImage = null;
+            try { localStorage.removeItem('jp24_pc_ad_banner'); } catch (e) {}
+            const fileInput = document.getElementById('pc-ad-banner-file');
+            if (fileInput) fileInput.value = '';
+            const clearBtn = document.getElementById('pc-ad-clear-btn');
+            const statusTxt = document.getElementById('pc-ad-status-text');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (statusTxt) statusTxt.innerText = 'ব্যানার দিলে ফটো কার্ডের নিচে আলাদা স্পন্সর ফ্রেমে যুক্ত হবে।';
+            redrawActivePhotoCard();
+            showToast('ফটো কার্ড থেকে বিজ্ঞাপন ব্যানার সরানো হয়েছে।');
+        };
 
         function syncDesignSelectorUI(designNum) {
             const sel = document.getElementById('pc-design-select');
@@ -2597,7 +2718,10 @@
 
             document.getElementById('pc-edit-date').value = defaultDate;
             document.getElementById('pc-edit-title').value = news.title || '';
+            if (document.getElementById('pc-img-zoom')) document.getElementById('pc-img-zoom').value = 100;
+            if (document.getElementById('pc-img-pan-y')) document.getElementById('pc-img-pan-y').value = 0;
 
+            loadSavedPhotoCardAd();
             document.getElementById('photocard-modal').classList.remove('hidden');
 
             const img = new Image();
@@ -2618,21 +2742,82 @@
             if (!activeCardNews) return;
             const canvas = document.getElementById('photocard-canvas');
             const ctx = canvas.getContext('2d');
+            const hasAdBanner = Boolean(activeCardAdImage);
             canvas.width = 1080;
-            canvas.height = 1080;
+            canvas.height = hasAdBanner ? 1215 : 1080;
+
+            const dimLabel = document.getElementById('pc-dimension-label');
+            if (dimLabel) {
+                dimLabel.innerText = hasAdBanner
+                    ? '১০৮০×১২১৫ পিক্সেল (নিচে বিজ্ঞাপন ব্যানার যুক্ত)'
+                    : '১০৮০×১০৮০ পিক্সেল (ফেসবুক ও ইনস্টাগ্রামের জন্য উপযুক্ত)';
+            }
+
+            const zoomPct = Number(document.getElementById('pc-img-zoom')?.value || 100);
+            const panY = Number(document.getElementById('pc-img-pan-y')?.value || 0);
+            const zoomValEl = document.getElementById('pc-zoom-val');
+            const panValEl = document.getElementById('pc-pan-val');
+            if (zoomValEl) zoomValEl.innerText = `${toBnNum(zoomPct)}%`;
+            if (panValEl) panValEl.innerText = toBnNum(panY);
 
             const cardData = {
                 dateStr: document.getElementById('pc-edit-date').value.trim(),
                 sponsorStr: (document.getElementById('pc-edit-sponsor')?.value || '').trim(),
                 title: document.getElementById('pc-edit-title').value.trim() || activeCardNews.title,
                 category: activeCardNews.category || 'জাতীয়',
-                design: selectedPhotoCardDesign
+                design: selectedPhotoCardDesign,
+                imgZoom: zoomPct / 100,
+                imgPanY: panY
             };
 
             drawCardContent(ctx, cardData, activeCardImage);
+            if (hasAdBanner) {
+                drawBottomAdBannerStrip(ctx, 1080, 1080, 135, activeCardAdImage);
+            }
         };
 
-        function drawFittedImageInBox(ctx, img, x, y, w, h) {
+        function drawBottomAdBannerStrip(ctx, W, startY, stripH, adImg) {
+            ctx.save();
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, startY, W, stripH);
+
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(0, startY, W, 4);
+
+            const padX = 28;
+            const padY = 12;
+            const boxW = W - padX * 2;
+            const boxH = stripH - padY * 2;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(padX, startY + padY, boxW, boxH, 10);
+            ctx.fill();
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(padX, startY + padY, boxW, boxH, 10);
+            ctx.clip();
+
+            const scale = Math.min(boxW / adImg.width, boxH / adImg.height);
+            const dw = adImg.width * scale;
+            const dh = adImg.height * scale;
+            ctx.drawImage(adImg, padX + (boxW - dw) / 2, startY + padY + (boxH - dh) / 2, dw, dh);
+            ctx.restore();
+
+            // Small "বিজ্ঞাপন" tag on top-right corner of banner
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+            ctx.beginPath();
+            ctx.roundRect(W - padX - 86, startY + padY + 6, 78, 22, 6);
+            ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 13px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('বিজ্ঞাপন', W - padX - 47, startY + padY + 21);
+            ctx.restore();
+        }
+
+        function drawFittedImageInBox(ctx, img, x, y, w, h, zoom = 1, panY = 0) {
             if (!img) {
                 ctx.fillStyle = '#1e293b';
                 ctx.fillRect(x, y, w, h);
@@ -2644,20 +2829,20 @@
             }
             const imgRatio = img.width / img.height;
             if (imgRatio >= 1.15 && imgRatio <= 2.15) {
-                const coverScale = Math.max(w / img.width, h / img.height);
+                const coverScale = Math.max(w / img.width, h / img.height) * zoom;
                 const dw = img.width * coverScale;
                 const dh = img.height * coverScale;
-                ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+                ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2 + panY, dw, dh);
             } else {
                 ctx.save();
                 ctx.filter = 'blur(22px) brightness(0.85)';
                 ctx.drawImage(img, x - 24, y - 24, w + 48, h + 48);
                 ctx.restore();
 
-                const scale = Math.min(w / img.width, h / img.height);
+                const scale = Math.min(w / img.width, h / img.height) * zoom;
                 const drawW = img.width * scale;
                 const drawH = img.height * scale;
-                ctx.drawImage(img, x + (w - drawW) / 2, y + (h - drawH) / 2, drawW, drawH);
+                ctx.drawImage(img, x + (w - drawW) / 2, y + (h - drawH) / 2 + panY, drawW, drawH);
             }
         }
 
@@ -2756,6 +2941,8 @@
             const W = 1080;
             const H = 1080;
             const design = Number(data.design || 1);
+            const z = data.imgZoom || 1;
+            const py = data.imgPanY || 0;
             const dateText = data.dateStr || new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
             const titleText = data.title || '';
 
@@ -2868,7 +3055,7 @@
                 ctx.beginPath();
                 ctx.roundRect(frameX, frameY, frameW, frameH, 10);
                 ctx.clip();
-                drawFittedImageInBox(ctx, img, frameX, frameY, frameW, frameH);
+                drawFittedImageInBox(ctx, img, frameX, frameY, frameW, frameH, z, py);
                 ctx.restore();
 
                 ctx.strokeStyle = '#dc2626';
@@ -2941,7 +3128,7 @@
                 ctx.fillRect(0, 0, W, H);
 
                 // Top crisp main photo (0 to 690)
-                drawFittedImageInBox(ctx, img, 0, 0, W, 690);
+                drawFittedImageInBox(ctx, img, 0, 0, W, 690, z, py);
 
                 // Top subtle vignette for brand & date legibility
                 const topVignette = ctx.createLinearGradient(0, 0, 0, 155);
@@ -3310,21 +3497,33 @@
         function drawCardSponsorBadge(ctx, W, sponsorStr) {
             if (!sponsorStr) return;
             ctx.save();
-            ctx.font = 'bold 17px "Hind Siliguri", sans-serif';
-            const textW = ctx.measureText(sponsorStr).width + 34;
+            ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
+            const textW = ctx.measureText(sponsorStr).width + 44;
             const bx = (W - textW) / 2;
-            const by = 968;
-            ctx.fillStyle = 'rgba(254, 243, 199, 0.98)';
-            ctx.strokeStyle = '#d97706';
-            ctx.lineWidth = 2;
+            const by = 964;
+
+            // High-contrast dark crimson pill with gold border & drop shadow for clear visibility
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetY = 3;
+
+            const badgeGrad = ctx.createLinearGradient(bx, by, bx + textW, by);
+            badgeGrad.addColorStop(0, '#991b1b');
+            badgeGrad.addColorStop(0.5, '#b91c1c');
+            badgeGrad.addColorStop(1, '#7f1d1d');
+
+            ctx.fillStyle = badgeGrad;
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2.5;
             ctx.beginPath();
-            ctx.roundRect(bx, by, textW, 30, 15);
+            ctx.roundRect(bx, by, textW, 34, 17);
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = '#78350f';
+            ctx.shadowColor = 'transparent';
+            ctx.fillStyle = '#fef08a';
             ctx.textAlign = 'center';
-            ctx.fillText(sponsorStr, W / 2, by + 21);
+            ctx.fillText(sponsorStr, W / 2, by + 23);
             ctx.restore();
         }
 
@@ -3430,37 +3629,28 @@
             showToast(`ডিজাইন #${selectedPhotoCardDesign} ফটো কার্ড ডাউনলোড হয়েছে!`);
         };
 
-        window.copyExactNewsLink = async function(id) {
-            const exactUrl = getExactArticleUrl(id);
-            let finalCopyUrl = exactUrl;
-            showToast('ফেসবুক-বান্ধব ছোট লিংক তৈরি হচ্ছে...');
-
+        window.sharePhotoCardDirect = async function() {
+            const canvas = document.getElementById('photocard-canvas');
             try {
-                const res = await fetch(`https://is.gd/create.php?format=simple&url=${encodeURIComponent(exactUrl)}`);
-                if (res.ok) {
-                    const shortText = (await res.text()).trim();
-                    if (shortText.startsWith('http')) {
-                        finalCopyUrl = shortText;
-                        const inputBox = document.getElementById('article-direct-url-input');
-                        if (inputBox) inputBox.value = finalCopyUrl;
+                canvas.toBlob(async (blob) => {
+                    if (!blob) {
+                        downloadPhotoCard();
+                        return;
                     }
-                }
-            } catch (err) {}
-
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(finalCopyUrl);
-                } else {
-                    const tempInput = document.createElement('textarea');
-                    tempInput.value = finalCopyUrl;
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(tempInput);
-                }
-                showToast('ফেসবুক লিংক কপি হয়েছে! এখন পেজ বা কমেন্টে পেস্ট করুন।');
+                    const file = new File([blob], `Jonoprobaho24-Card-${Date.now()}.png`, { type: 'image/png' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: activeCardNews?.title || 'জনপ্রবাহ২৪ সংবাদ',
+                            text: activeCardNews?.title || 'জনপ্রবাহ২৪ — সত্যের পথে জনতার পাশে'
+                        });
+                    } else {
+                        downloadPhotoCard();
+                        showToast('এই ব্রাউজারে সরাসরি শেয়ার সমর্থিত নয়, তাই কার্ডটি ডাউনলোড করা হয়েছে।');
+                    }
+                }, 'image/png');
             } catch (e) {
-                showToast('লিংক কপি হয়েছে: ' + finalCopyUrl);
+                downloadPhotoCard();
             }
         };
 
