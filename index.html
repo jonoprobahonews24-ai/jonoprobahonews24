@@ -42,6 +42,9 @@
             font-family: 'Tiro Bangla', 'Hind Siliguri', serif;
             letter-spacing: -0.01em;
         }
+        .font-masthead {
+            font-family: 'Galada', 'Tiro Bangla', cursive, serif;
+        }
         /* Breaking News Ticker Smooth Scroll Animation */
         @keyframes jpTickerScroll {
             0% { transform: translateX(100%); }
@@ -58,65 +61,65 @@
         /* 7 Professional Portal Themes (National Newspaper Styles + Animations) */
         #main-portal-header { transition: background 0.45s ease, border-color 0.45s ease; }
         #lead-news-container, #news-grid, #lead-news-container > div, #news-grid > div { transition: all 0.35s ease; }
-
-        /* 2. Minimal (Newspaper Print Layout) */
-        body.theme-minimal { background-color: #ffffff; }
-        body.theme-minimal #main-portal-header { background: #ffffff !important; border-bottom: 3px double #111827 !important; box-shadow: none !important; }
+        /* 2. Minimal (Prothom Alo Clean Newspaper Print Layout) */
+        body.theme-minimal { background-color: #ffffff; color: #111827; }
+        body.theme-minimal #main-portal-header { background: #ffffff !important; border-bottom: 2px solid #111827 !important; box-shadow: none !important; }
         body.theme-minimal #main-portal-header h1 { color: #111827 !important; }
         body.theme-minimal #header-portal-slogan { color: #dc2626 !important; }
-        body.theme-minimal #header-world-globe-canvas { opacity: 0.25 !important; filter: invert(0.9) hue-rotate(180deg); }
+        body.theme-minimal #header-world-globe-canvas { opacity: 0.16 !important; filter: invert(0.92) hue-rotate(180deg); }
         body.theme-minimal #lead-news-container > div,
-        body.theme-minimal #news-grid > div { border-radius: 0 !important; box-shadow: none !important; border: 1px solid #d1d5db !important; border-top: 3px solid #111827 !important; }
-        body.theme-minimal #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.5rem !important; }
+        body.theme-minimal #news-grid > div { border-radius: 6px !important; box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important; border: 1px solid #e5e7eb !important; border-top: 3px solid #111827 !important; }
+        body.theme-minimal #news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.25rem !important; }
+        @media (max-width: 1024px) { body.theme-minimal #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         @media (max-width: 640px) { body.theme-minimal #news-grid { grid-template-columns: 1fr !important; } }
 
-        /* 3. BBC Red (Broadcast 4-Col Grid + Sharp Corners) */
+        /* 3. Kalbela (Bold Crimson Broadcast 4-Col Grid) */
         body.theme-crimson { background-color: #f8fafc; }
-        body.theme-crimson #main-portal-header { background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d) !important; border-bottom: 4px solid #ffffff !important; }
-        body.theme-crimson #lead-news-container > div:first-child { grid-column: span 12 / span 12 !important; }
-        body.theme-crimson #lead-news-container > div:nth-child(2) { grid-column: span 12 / span 12 !important; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-        @media (max-width: 768px) { body.theme-crimson #lead-news-container > div:nth-child(2) { grid-template-columns: 1fr !important; } }
+        body.theme-crimson #main-portal-header { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #450a0a 100%) !important; border-bottom: 3px solid #fbbf24 !important; }
+        body.theme-crimson #header-portal-slogan { color: #fef08a !important; }
         body.theme-crimson #news-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 1rem !important; }
         @media (max-width: 1024px) { body.theme-crimson #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         @media (max-width: 640px) { body.theme-crimson #news-grid { grid-template-columns: 1fr !important; } }
-        body.theme-crimson #news-grid > div { border-radius: 4px !important; border-bottom: 3px solid #b91c1c !important; }
+        body.theme-crimson #lead-news-container > div { border-left: 4px solid #b91c1c !important; }
+        body.theme-crimson #news-grid > div { border-radius: 8px !important; border-bottom: 3px solid #b91c1c !important; box-shadow: 0 4px 12px rgba(185, 28, 28, 0.08) !important; }
 
-        /* 4. Emerald (Magazine 2-Col Rounded Layout) */
-        body.theme-emerald { background-color: #ecfdf5; }
-        body.theme-emerald #main-portal-header { background: linear-gradient(to right, #022c22, #065f46, #022c22) !important; border-bottom-color: #fbbf24 !important; }
+        /* 4. Janakantha (Emerald & Gold Print-Style Magazine) */
+        body.theme-emerald { background-color: #f0fdf4; }
+        body.theme-emerald #main-portal-header { background: linear-gradient(to right, #022c22, #065f46, #022c22) !important; border-bottom: 3px solid #fbbf24 !important; }
         body.theme-emerald #header-portal-slogan { color: #a7f3d0 !important; }
-        body.theme-emerald #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.5rem !important; }
+        body.theme-emerald #news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.25rem !important; }
+        @media (max-width: 1024px) { body.theme-emerald #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         @media (max-width: 640px) { body.theme-emerald #news-grid { grid-template-columns: 1fr !important; } }
         body.theme-emerald #lead-news-container > div,
-        body.theme-emerald #news-grid > div { border-radius: 1.5rem !important; border: 2px solid #a7f3d0 !important; box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.12) !important; }
+        body.theme-emerald #news-grid > div { border-radius: 1rem !important; border: 1px solid #a7f3d0 !important; box-shadow: 0 6px 18px -4px rgba(6, 95, 70, 0.1) !important; }
 
-        /* 5. Midnight (Dark Horizontal List Layout) */
-        body.theme-midnight { background-color: #090d16; color: #f8fafc; }
-        body.theme-midnight #main-portal-header { background: linear-gradient(to right, #020617, #1e1b4b, #020617) !important; border-bottom-color: #f59e0b !important; }
+        /* 5. Somoy TV (Dark Broadcast Horizontal List Layout) */
+        body.theme-midnight { background-color: #0b0f19; color: #f8fafc; }
+        body.theme-midnight #main-portal-header { background: linear-gradient(to right, #020617, #1e1b4b, #020617) !important; border-bottom: 3px solid #ef4444 !important; }
         body.theme-midnight .bg-white { background-color: #111827 !important; color: #f8fafc !important; border-color: #1f2937 !important; }
         body.theme-midnight .text-gray-900, body.theme-midnight .text-gray-800 { color: #f8fafc !important; }
         body.theme-midnight .text-gray-600 { color: #cbd5e1 !important; }
         body.theme-midnight #news-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
-        body.theme-midnight #news-grid > div { flex-direction: row !important; align-items: stretch !important; border: 1px solid rgba(245, 158, 11, 0.35) !important; }
-        body.theme-midnight #news-grid > div > div:first-child { width: 220px !important; height: auto !important; min-height: 150px !important; shrink: 0; }
-        @media (max-width: 640px) { body.theme-midnight #news-grid > div { flex-direction: column !important; } body.theme-midnight #news-grid > div > div:first-child { width: 100% !important; height: 180px !important; } }
+        body.theme-midnight #news-grid > div { flex-direction: row !important; align-items: stretch !important; border: 1px solid rgba(239, 68, 68, 0.35) !important; border-radius: 0.75rem !important; }
+        body.theme-midnight #news-grid > div > div:first-child { width: 240px !important; height: auto !important; min-height: 155px !important; shrink: 0; }
+        @media (max-width: 640px) { body.theme-midnight #news-grid > div { flex-direction: column !important; } body.theme-midnight #news-grid > div > div:first-child { width: 100% !important; height: 185px !important; } }
 
-        /* 6. Ocean Blue (Modern 4-Col Compact Portal) */
+        /* 6. Ittefaq (Ocean Navy Modern 3-Col Portal) */
         body.theme-ocean { background-color: #f0f9ff; }
-        body.theme-ocean #main-portal-header { background: linear-gradient(to right, #0c4a6e, #0284c7, #0c4a6e) !important; border-bottom-color: #38bdf8 !important; }
+        body.theme-ocean #main-portal-header { background: linear-gradient(to right, #0c4a6e, #0369a1, #0c4a6e) !important; border-bottom: 3px solid #38bdf8 !important; }
         body.theme-ocean #header-portal-slogan { color: #bae6fd !important; }
-        body.theme-ocean #news-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 1rem !important; }
+        body.theme-ocean #news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.25rem !important; }
         @media (max-width: 1024px) { body.theme-ocean #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         @media (max-width: 640px) { body.theme-ocean #news-grid { grid-template-columns: 1fr !important; } }
-        body.theme-ocean #news-grid > div { border-radius: 1rem !important; border: 1px solid #bae6fd !important; background: rgba(255, 255, 255, 0.9) !important; }
+        body.theme-ocean #news-grid > div { border-radius: 0.85rem !important; border: 1px solid #bae6fd !important; background: #ffffff !important; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08) !important; }
 
-        /* 7. Editorial Paper (Vintage Broadsheet) */
-        body.theme-editorial { background-color: #f7f3eb; }
+        /* 7. Jugantor (Classic Broadsheet Paper) */
+        body.theme-editorial { background-color: #faf7f2; }
         body.theme-editorial #main-portal-header { background: linear-gradient(to right, #292524, #44403c, #292524) !important; border-bottom: 4px double #d97706 !important; }
         body.theme-editorial #header-portal-slogan { color: #fde68a !important; }
         body.theme-editorial #lead-news-container > div,
-        body.theme-editorial #news-grid > div { background-color: #fffdf8 !important; border: 2px solid #d6d3d1 !important; border-radius: 0.25rem !important; }
-        body.theme-editorial #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        body.theme-editorial #news-grid > div { background-color: #fffdf9 !important; border: 1px solid #d6d3d1 !important; border-top: 3px solid #b45309 !important; border-radius: 0.35rem !important; }
+        body.theme-editorial #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.35rem !important; }
         @media (max-width: 640px) { body.theme-editorial #news-grid { grid-template-columns: 1fr !important; } }
     </style>
     <script>
@@ -673,9 +676,9 @@
                         <input type="text" id="settings-new-pass" placeholder="ফাঁকা রাখলে আগেরটিই থাকবে" 
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
                     </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">গোপন রিকভারি পিন (পাসওয়ার্ড ভুলে গেলে)</label>
-                        <input type="text" id="settings-recovery-pin" placeholder="ডিফল্ট: 242400" 
+                    <div id="recovery-pin-settings-wrap" class="hidden">
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">গোপন রিকভারি পিন (শুধু মাস্টার অ্যাডমিনের জন্য)</label>
+                        <input type="password" id="settings-recovery-pin" placeholder="নতুন রিকভারি পিন" 
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
                     </div>
                 </div>
@@ -2251,10 +2254,13 @@
             cancelEditSubAdmin();
             const active = getActiveSession();
             const passWrap = document.getElementById('settings-password-wrapper');
+            const recPinWrap = document.getElementById('recovery-pin-settings-wrap');
             if (active && active.role === 'super') {
                 passWrap.classList.add('hidden');
+                if (recPinWrap) recPinWrap.classList.remove('hidden');
             } else {
                 passWrap.classList.remove('hidden');
+                if (recPinWrap) recPinWrap.classList.add('hidden');
                 document.getElementById('settings-current-pass').value = '';
             }
 
@@ -2549,6 +2555,8 @@
             }
             document.getElementById('forgot-pass-box').classList.add('hidden');
             document.getElementById('settings-password-wrapper').classList.add('hidden');
+            const recPinWrap = document.getElementById('recovery-pin-settings-wrap');
+            if (recPinWrap) recPinWrap.classList.remove('hidden');
             showToast('মাস্টার অ্যাডমিন পাসওয়ার্ড সফলভাবে রিসেট হয়েছে!');
         };
 
