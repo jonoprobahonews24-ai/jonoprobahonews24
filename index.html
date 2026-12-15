@@ -43,84 +43,39 @@
             letter-spacing: -0.01em;
         }
         .font-masthead {
-            font-family: 'Galada', 'Tiro Bangla', cursive, serif;
+            font-family: 'Galada', 'Tiro Bangla', serif;
         }
-        /* Breaking News Ticker Smooth Scroll Animation */
-        @keyframes jpTickerScroll {
+        .smart-input {
+            transition: all 0.25s ease;
+            background-color: #f9fafb;
+        }
+        .smart-input:focus {
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+            border-color: #dc2626;
+        }
+        @keyframes ticker {
             0% { transform: translateX(100%); }
             100% { transform: translateX(-100%); }
         }
         .animate-ticker {
             display: inline-block;
             white-space: nowrap;
-            animation: jpTickerScroll 22s linear infinite;
+            animation: ticker 28s linear infinite;
         }
-        .animate-ticker:hover, .animate-ticker:active {
+        .animate-ticker:hover {
             animation-play-state: paused;
         }
-        /* 7 Professional Portal Themes (National Newspaper Styles + Animations) */
-        #main-portal-header { transition: background 0.45s ease, border-color 0.45s ease; }
-        #lead-news-container, #news-grid, #lead-news-container > div, #news-grid > div { transition: all 0.35s ease; }
-        /* 2. Minimal (Prothom Alo Clean Newspaper Print Layout) */
-        body.theme-minimal { background-color: #ffffff; color: #111827; }
-        body.theme-minimal #main-portal-header { background: #ffffff !important; border-bottom: 2px solid #111827 !important; box-shadow: none !important; }
-        body.theme-minimal #main-portal-header h1 { color: #111827 !important; }
-        body.theme-minimal #header-portal-slogan { color: #dc2626 !important; }
-        body.theme-minimal #header-world-globe-canvas { opacity: 0.16 !important; filter: invert(0.92) hue-rotate(180deg); }
-        body.theme-minimal #lead-news-container > div,
-        body.theme-minimal #news-grid > div { border-radius: 6px !important; box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important; border: 1px solid #e5e7eb !important; border-top: 3px solid #111827 !important; }
-        body.theme-minimal #news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.25rem !important; }
-        @media (max-width: 1024px) { body.theme-minimal #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-        @media (max-width: 640px) { body.theme-minimal #news-grid { grid-template-columns: 1fr !important; } }
-
-        /* 3. Kalbela (Bold Crimson Broadcast 4-Col Grid) */
-        body.theme-crimson { background-color: #f8fafc; }
-        body.theme-crimson #main-portal-header { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #450a0a 100%) !important; border-bottom: 3px solid #fbbf24 !important; }
-        body.theme-crimson #header-portal-slogan { color: #fef08a !important; }
-        body.theme-crimson #news-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 1rem !important; }
-        @media (max-width: 1024px) { body.theme-crimson #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-        @media (max-width: 640px) { body.theme-crimson #news-grid { grid-template-columns: 1fr !important; } }
-        body.theme-crimson #lead-news-container > div { border-left: 4px solid #b91c1c !important; }
-        body.theme-crimson #news-grid > div { border-radius: 8px !important; border-bottom: 3px solid #b91c1c !important; box-shadow: 0 4px 12px rgba(185, 28, 28, 0.08) !important; }
-
-        /* 4. Janakantha (Emerald & Gold Print-Style Magazine) */
-        body.theme-emerald { background-color: #f0fdf4; }
-        body.theme-emerald #main-portal-header { background: linear-gradient(to right, #022c22, #065f46, #022c22) !important; border-bottom: 3px solid #fbbf24 !important; }
-        body.theme-emerald #header-portal-slogan { color: #a7f3d0 !important; }
-        body.theme-emerald #news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.25rem !important; }
-        @media (max-width: 1024px) { body.theme-emerald #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-        @media (max-width: 640px) { body.theme-emerald #news-grid { grid-template-columns: 1fr !important; } }
-        body.theme-emerald #lead-news-container > div,
-        body.theme-emerald #news-grid > div { border-radius: 1rem !important; border: 1px solid #a7f3d0 !important; box-shadow: 0 6px 18px -4px rgba(6, 95, 70, 0.1) !important; }
-
-        /* 5. Somoy TV (Dark Broadcast Horizontal List Layout) */
-        body.theme-midnight { background-color: #0b0f19; color: #f8fafc; }
-        body.theme-midnight #main-portal-header { background: linear-gradient(to right, #020617, #1e1b4b, #020617) !important; border-bottom: 3px solid #ef4444 !important; }
-        body.theme-midnight .bg-white { background-color: #111827 !important; color: #f8fafc !important; border-color: #1f2937 !important; }
-        body.theme-midnight .text-gray-900, body.theme-midnight .text-gray-800 { color: #f8fafc !important; }
-        body.theme-midnight .text-gray-600 { color: #cbd5e1 !important; }
-        body.theme-midnight #news-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
-        body.theme-midnight #news-grid > div { flex-direction: row !important; align-items: stretch !important; border: 1px solid rgba(239, 68, 68, 0.35) !important; border-radius: 0.75rem !important; }
-        body.theme-midnight #news-grid > div > div:first-child { width: 240px !important; height: auto !important; min-height: 155px !important; shrink: 0; }
-        @media (max-width: 640px) { body.theme-midnight #news-grid > div { flex-direction: column !important; } body.theme-midnight #news-grid > div > div:first-child { width: 100% !important; height: 185px !important; } }
-
-        /* 6. Ittefaq (Ocean Navy Modern 3-Col Portal) */
-        body.theme-ocean { background-color: #f0f9ff; }
-        body.theme-ocean #main-portal-header { background: linear-gradient(to right, #0c4a6e, #0369a1, #0c4a6e) !important; border-bottom: 3px solid #38bdf8 !important; }
-        body.theme-ocean #header-portal-slogan { color: #bae6fd !important; }
-        body.theme-ocean #news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.25rem !important; }
-        @media (max-width: 1024px) { body.theme-ocean #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-        @media (max-width: 640px) { body.theme-ocean #news-grid { grid-template-columns: 1fr !important; } }
-        body.theme-ocean #news-grid > div { border-radius: 0.85rem !important; border: 1px solid #bae6fd !important; background: #ffffff !important; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08) !important; }
-
-        /* 7. Jugantor (Classic Broadsheet Paper) */
-        body.theme-editorial { background-color: #faf7f2; }
-        body.theme-editorial #main-portal-header { background: linear-gradient(to right, #292524, #44403c, #292524) !important; border-bottom: 4px double #d97706 !important; }
-        body.theme-editorial #header-portal-slogan { color: #fde68a !important; }
-        body.theme-editorial #lead-news-container > div,
-        body.theme-editorial #news-grid > div { background-color: #fffdf9 !important; border: 1px solid #d6d3d1 !important; border-top: 3px solid #b45309 !important; border-radius: 0.35rem !important; }
-        body.theme-editorial #news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.35rem !important; }
-        @media (max-width: 640px) { body.theme-editorial #news-grid { grid-template-columns: 1fr !important; } }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 3px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body.dark-reading-mode { background-color: #0b1120; color: #f1f5f9; }
+        body.dark-reading-mode .bg-white { background-color: #111827 !important; color: #f1f5f9 !important; border-color: #1f2937 !important; }
+        body.dark-reading-mode .bg-slate-50, body.dark-reading-mode .bg-gray-50 { background-color: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+        body.dark-reading-mode .text-gray-900, body.dark-reading-mode .text-gray-800, body.dark-reading-mode .text-black { color: #f8fafc !important; }
+        body.dark-reading-mode .text-gray-700, body.dark-reading-mode .text-gray-600 { color: #cbd5e1 !important; }
     </style>
     <script>
         let deferredPwaPrompt = null;
@@ -276,7 +231,7 @@
     </div>
 
     <!-- Main Header & Dynamic Brand Logo -->
-    <header id="main-portal-header" class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 shadow-lg py-3.5 px-4 border-b-2 border-red-600 sticky top-0 z-40 relative overflow-hidden">
+    <header class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 shadow-lg py-3.5 px-4 border-b-2 border-red-600 sticky top-0 z-40 relative overflow-hidden">
         <canvas id="header-world-globe-canvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-90"></canvas>
 
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3 relative z-10">
@@ -432,8 +387,40 @@
             <p class="text-gray-600 font-bold">কোনো সংবাদ পাওয়া যায়নি।</p>
         </div>
 
+        <!-- Video News Gallery & Live Reader Poll Section -->
+        <section class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Video News Hub -->
+            <div id="video-news-section" class="lg:col-span-8 bg-slate-950 text-white rounded-2xl p-4 sm:p-5 border border-red-900/50 shadow-md">
+                <div class="flex items-center justify-between mb-3.5">
+                    <h3 class="text-lg font-extrabold flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center text-sm"><i class="fab fa-youtube"></i></span>
+                        <span>ভিডিও সংবাদ গ্যালারি</span>
+                    </h3>
+                    <a href="https://www.youtube.com/@jonoprobaho24" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amber-300 hover:underline">সব ভিডিও দেখুন <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+                <div id="video-news-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <!-- Live Reader Poll -->
+            <div class="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold bg-red-50 text-red-700 border border-red-200 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                            <i class="fas fa-poll text-red-600"></i> আজকের পাঠক জরিপ
+                        </span>
+                        <span id="poll-total-votes" class="text-[11px] font-bold text-gray-500">মোট ভোট: ০</span>
+                    </div>
+                    <h4 id="poll-question-text" class="font-editorial font-bold text-base sm:text-lg text-gray-900 leading-snug mb-3">
+                        অনলাইন সংবাদমাধ্যমে বস্তুনিষ্ঠ ও নিরপেক্ষ সংবাদ পরিবেশনই কি পাঠকের প্রধান আস্থার জায়গা?
+                    </h4>
+                    <div id="poll-options-container" class="space-y-2 text-xs"></div>
+                </div>
+                <p class="text-[11px] text-gray-400 mt-3 pt-2 border-t border-gray-100">আপনার মতামত দিতে যেকোনো একটি অপশনে ক্লিক করুন।</p>
+            </div>
+        </section>
+
         <!-- Most Read Section -->
-        <section class="mt-10 bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-xs">
+        <section class="mt-8 bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-xs">
             <h3 class="text-lg font-extrabold text-gray-900 mb-3 flex items-center gap-2">
                 <i class="fas fa-fire text-red-600"></i> সর্বাধিক পঠিত সংবাদ
             </h3>
@@ -453,9 +440,9 @@
             </div>
             <div class="space-y-1.5 text-xs">
                 <h4 class="font-bold text-white text-sm mb-2">সম্পাদকীয় ও যোগাযোগ</h4>
-                <p><i class="fas fa-user-tie text-red-500 mr-1.5"></i> সম্পাদক ও প্রকাশক: <strong id="footer-editor" class="text-white">এইচ এম জাহিদ রায়হান</strong></p>
+                <p><i class="fas fa-user-tie text-red-500 mr-1.5"></i> সম্পাদক ও প্রকাশক: <strong id="footer-editor" class="text-white">মোহাম্মদ জাহিদুল ইসলাম</strong></p>
                 <p><i class="fas fa-map-marker-alt text-red-500 mr-1.5"></i> কার্যালয়: <span id="footer-address">সদর রোড, বাকেরগঞ্জ, বরিশাল</span></p>
-                <p><i class="fas fa-envelope text-red-500 mr-1.5"></i> ইমেইল: <span id="footer-email">news@jonoprobaho24.com</span></p>
+                <p><i class="fas fa-envelope text-red-500 mr-1.5"></i> ইমেইল: <span id="footer-email">jonoprobahonews24@gmail.com</span></p>
             </div>
             <div class="space-y-2 text-xs">
                 <h4 class="font-bold text-white text-sm mb-2">আমাদের সাথে যুক্ত থাকুন</h4>
@@ -509,18 +496,24 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-sm font-bold text-gray-800 mb-1">বিভাগ / ক্যাটাগরি *</label>
-                        <select id="news-category" class="smart-input w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none text-sm font-semibold">
-                            <option value="জাতীয়">জাতীয়</option>
-                            <option value="রাজনীতি">রাজনীতি</option>
-                            <option value="সারাদেশ">সারাদেশ</option>
-                            <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
-                            <option value="খেলাধুলা">খেলাধুলা</option>
-                            <option value="বিনোদন">বিনোদন</option>
-                            <option value="তথ্যপ্রযুক্তি">তথ্যপ্রযুক্তি</option>
-                            <option value="ধর্ম ও জীবন">ধর্ম ও জীবন</option>
-                        </select>
+                        <label class="block font-bold text-gray-700 mb-0.5">মোবাইল নম্বর</label>
+                        <input type="text" id="pid-phone" value="01700-000000" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold">
                     </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-0.5">মেয়াদ উত্তীর্ণ</label>
+                        <input type="text" id="pid-valid" value="৩১ ডিসেম্বর ২০২৭" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-0.5">অফিসিয়াল ইমেইল (আইডি কার্ডে দেখাবে)</label>
+                    <input type="email" id="pid-email" value="jonoprobahonews24@gmail.com" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold text-gray-800">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-0.5">সম্পাদকের নাম (অটো ‘J’ স্বাক্ষরসহ)</label>
+                    <input type="text" id="pid-editor-name" value="মোহাম্মদ জাহিদুল ইসলাম" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-bold text-gray-900">
+                </div>
                     <div>
                         <label class="block text-sm font-bold text-gray-800 mb-1">প্রতিবেদকের নাম</label>
                         <input type="text" id="news-reporter" value="নিজস্ব প্রতিবেদক" placeholder="নিজস্ব প্রতিবেদক" 
@@ -592,8 +585,9 @@
                     </div>
                     <div class="grid grid-cols-4 gap-2 text-center">
                         <div class="bg-white/10 p-2 rounded-lg">
-                            <div id="stat-box-visitors" class="text-base sm:text-lg font-extrabold text-amber-300">০</div>
+                            <div id="stat-box-visitors" class="text-base sm:text-lg font-extrabold text-amber-300">১০,০০০</div>
                             <div class="text-[10px] text-gray-300">মোট ভিজিটর</div>
+                            <div id="stat-box-real-visitors" class="text-[9px] text-emerald-300 font-semibold mt-0.5">(আসল: ০)</div>
                         </div>
                         <div class="bg-white/10 p-2 rounded-lg">
                             <div id="stat-box-views" class="text-base sm:text-lg font-extrabold text-blue-300">০</div>
@@ -618,51 +612,35 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-1">বর্তমান সুপার অ্যাডমিন পাসওয়ার্ড *</label>
                     <input type="password" id="settings-current-pass" placeholder="বর্তমান পাসওয়ার্ড দিন (ডিফল্ট: 2424)" 
                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-600">
-                    <div class="flex justify-end mt-1">
-                        <button type="button" onclick="toggleForgotPassBox()" class="text-[11px] font-bold text-red-600 hover:underline">পাসওয়ার্ড ভুলে গেছেন?</button>
-                    </div>
-                    <div id="forgot-pass-box" class="hidden mt-2 p-3 bg-red-50 border border-red-200 rounded-lg space-y-2 text-xs">
-                        <p class="font-bold text-red-800"><i class="fas fa-key mr-1"></i> রিকভারি পিন দিয়ে পাসওয়ার্ড রিসেট করুন:</p>
-                        <input type="text" id="recovery-pin-input" placeholder="গোপন রিকভারি পিন দিন (ডিফল্ট: 242400)" class="w-full px-2.5 py-1.5 border border-red-300 rounded bg-white">
-                        <input type="text" id="recovery-new-pass-input" placeholder="নতুন মাস্টার পাসওয়ার্ড লিখুন" class="w-full px-2.5 py-1.5 border border-red-300 rounded bg-white">
-                        <button type="button" onclick="resetMasterPassWithPin()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded font-bold">পাসওয়ার্ড রিসেট করুন</button>
-                    </div>
                 </div>
 
                 <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
-                            <i class="fas fa-palette text-red-600"></i> পোর্টালের থিম / লুক নির্বাচন করুন (৭টি ডিজাইন)
+                            <i class="fas fa-star-and-crescent text-red-600"></i> ঈদ / বিশেষ দিবস অটো শুভেচ্ছা ব্যানার
                         </span>
-                        <span class="text-[10px] bg-white text-amber-900 px-2 py-0.5 rounded font-bold border border-amber-200">লাইভ প্রিভিউ</span>
+                        <label class="inline-flex items-center cursor-pointer gap-1.5 text-xs font-bold text-red-700">
+                            <input type="checkbox" id="settings-event-active" class="w-4 h-4 accent-red-600"> চালু রাখুন
+                        </label>
                     </div>
-                    <div id="portal-theme-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-bold">
-                        <button type="button" data-theme="classic" onclick="selectPortalTheme('classic')" class="theme-opt-btn p-2 rounded-lg border-2 border-red-600 bg-slate-900 text-white text-center">১. ক্লাসিক</button>
-                        <button type="button" data-theme="minimal" onclick="selectPortalTheme('minimal')" class="theme-opt-btn p-2 rounded-lg border border-gray-300 bg-white text-gray-900 text-center">২. প্রথম আলো</button>
-                        <button type="button" data-theme="crimson" onclick="selectPortalTheme('crimson')" class="theme-opt-btn p-2 rounded-lg border border-red-300 bg-red-800 text-white text-center">৩. কালবেলা</button>
-                        <button type="button" data-theme="emerald" onclick="selectPortalTheme('emerald')" class="theme-opt-btn p-2 rounded-lg border border-emerald-300 bg-emerald-800 text-white text-center">৪. জনকণ্ঠ</button>
-                        <button type="button" data-theme="midnight" onclick="selectPortalTheme('midnight')" class="theme-opt-btn p-2 rounded-lg border border-amber-400 bg-gray-950 text-amber-300 text-center">৫. সময় টিভি</button>
-                        <button type="button" data-theme="ocean" onclick="selectPortalTheme('ocean')" class="theme-opt-btn p-2 rounded-lg border border-sky-300 bg-sky-700 text-white text-center">৬. ইত্তেফাক</button>
-                        <button type="button" data-theme="editorial" onclick="selectPortalTheme('editorial')" class="theme-opt-btn p-2 rounded-lg border border-stone-400 bg-stone-700 text-amber-100 text-center">৭. যুগান্তর</button>
-                    </div>
+                    <input type="text" id="settings-event-title" placeholder="বিশেষ শিরোনাম (যেমন: পবিত্র ঈদুল ফিতর মোবারক!)" class="w-full px-2.5 py-1.5 border border-amber-300 rounded-lg text-xs bg-white font-bold">
+                    <input type="text" id="settings-event-sub" placeholder="শুভেচ্ছা বার্তা লিখুন..." class="w-full px-2.5 py-1.5 border border-amber-300 rounded-lg text-xs bg-white">
                 </div>
 
-                <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200 space-y-2.5">
-                    <label class="flex items-center justify-between cursor-pointer">
-                        <span class="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
-                            <i class="fas fa-star text-red-600"></i> বিশেষ ইভেন্ট / শুভেচ্ছা ব্যানার চালু করুন
-                        </span>
-                        <input type="checkbox" id="settings-event-active" class="w-4 h-4 accent-red-600 rounded">
-                    </label>
-                    <input type="text" id="settings-event-title" placeholder="ইভেন্ট শিরোনাম (যেমন: ঈদ মোবারক!)" class="w-full px-2.5 py-1.5 border border-amber-200 rounded-lg text-xs bg-white font-bold">
-                    <input type="text" id="settings-event-sub" placeholder="ইভেন্টের সংক্ষিপ্ত বার্তা..." class="w-full px-2.5 py-1.5 border border-amber-200 rounded-lg text-xs bg-white">
+                <!-- Live Poll Question Editor in Settings -->
+                <div class="bg-purple-50/80 p-3.5 rounded-xl border border-purple-200 space-y-2">
+                    <h4 class="text-xs font-extrabold text-purple-950 flex items-center gap-1.5">
+                        <i class="fas fa-poll text-purple-700"></i> আজকের পাঠক জরিপ (প্রশ্ন পরিবর্তন করুন)
+                    </h4>
+                    <input type="text" id="settings-poll-question" placeholder="জরিপের প্রশ্ন লিখুন..." class="w-full px-2.5 py-1.5 border border-purple-300 rounded-lg text-xs bg-white font-semibold">
                 </div>
 
-                <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200 space-y-2">
-                    <label class="block text-xs font-bold text-gray-800">পোর্টালের কাস্টম লোগো পরিবর্তন (ঐচ্ছিক)</label>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">পোর্টালের লোগো / প্রোফাইল ছবি পরিবর্তন করুন</label>
                     <input type="file" id="settings-logo-file" accept="image/*" onchange="previewLogoImage(event)" class="hidden">
-                    <button type="button" onclick="triggerGalleryPicker('settings-logo-file')" class="w-full py-2 px-3 bg-white hover:bg-gray-100 border border-dashed border-gray-400 rounded-lg text-xs font-bold text-gray-800 flex items-center justify-center gap-2">
-                        <i class="fas fa-upload text-red-600"></i> গ্যালারি থেকে নতুন লোগো দিন
+                    <button type="button" onclick="triggerGalleryPicker('settings-logo-file')" 
+                        class="w-full py-2 px-4 bg-gray-100 hover:bg-gray-200 border border-dashed border-gray-500 rounded-lg text-xs font-bold text-gray-800 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fas fa-image"></i> লোগো ছবি নির্বাচন করুন
                     </button>
                     <div id="logo-preview-wrap" class="hidden mt-2 flex items-center gap-3">
                         <img id="logo-preview-img" src="" class="w-14 h-14 rounded-full object-cover border-2 border-red-600">
@@ -672,13 +650,13 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">নতুন সুপার অ্যাডমিন পাসওয়ার্ড</label>
-                        <input type="text" id="settings-new-pass" placeholder="ফাঁকা রাখলে আগেরটিই থাকবে" 
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">পোর্টালের স্লোগান</label>
+                        <input type="text" id="settings-slogan" value="সত্যের পথে জনতার পাশে" 
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
                     </div>
-                    <div id="recovery-pin-settings-wrap" class="hidden">
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">গোপন রিকভারি পিন (শুধু মাস্টার অ্যাডমিনের জন্য)</label>
-                        <input type="password" id="settings-recovery-pin" placeholder="নতুন রিকভারি পিন" 
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">সম্পাদক ও প্রকাশকের নাম</label>
+                        <input type="text" id="settings-editor" value="এইচ এম জাহিদ রায়হান" 
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
                     </div>
                 </div>
@@ -720,6 +698,20 @@
                         </div>
                     </div>
                     <div id="staff-list-container" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
+                </div>
+
+                <!-- Official Press ID Card Generator Section -->
+                <div class="bg-rose-50/80 p-3.5 rounded-xl border border-rose-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-sm font-bold text-rose-950 flex items-center gap-1.5">
+                            <i class="fas fa-id-badge text-red-600"></i> প্রতিনিধি প্রেস আইডি কার্ড জেনারেটর
+                        </h4>
+                        <span class="text-[10px] bg-red-600 text-white font-bold px-2 py-0.5 rounded-full">অটো স্বাক্ষরযুক্ত</span>
+                    </div>
+                    <p class="text-[11px] text-gray-700">যেকোনো প্রতিনিধির ছবি ও তথ্য দিয়ে সম্পাদকের অটো <strong>‘J’</strong> স্বাক্ষরসহ অফিশিয়াল প্রেস আইডি কার্ড তৈরি ও ডাউনলোড করুন।</p>
+                    <button type="button" onclick="openPressIdCardModal()" class="w-full py-2 px-4 bg-gradient-to-r from-gray-900 to-red-700 hover:from-red-700 hover:to-gray-900 text-white rounded-lg text-xs font-bold shadow flex items-center justify-center gap-2 transition">
+                        <i class="fas fa-id-card"></i> নতুন প্রেস আইডি কার্ড তৈরি করুন
+                    </button>
                 </div>
 
                 <!-- Dynamic Sponsor & Ad Banner Manager -->
@@ -784,26 +776,113 @@
         </div>
     </div>
 
+    <!-- Official Press ID Card Generator Modal -->
+    <div id="press-id-modal" class="fixed inset-0 bg-black bg-opacity-85 z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl relative my-auto max-h-[94vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
+                    <i class="fas fa-id-badge text-red-600"></i> জনপ্রবাহ২৪ — অফিশিয়াল প্রেস আইডি কার্ড স্টুডিও
+                </h3>
+                <button onclick="closePressIdCardModal()" class="text-gray-500 hover:text-red-600 text-xl p-1">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <!-- Input Fields -->
+                <div class="md:col-span-6 space-y-2.5 text-xs bg-gray-50 p-3.5 rounded-xl border border-gray-200">
+                    <div>
+                        <label class="block font-bold text-gray-800 mb-1">প্রতিনিধির পাসপোর্ট ছবি *</label>
+                        <input type="file" id="pid-photo-file" accept="image/*" onchange="handlePressIdPhotoUpload(event)" class="hidden">
+                        <button type="button" onclick="triggerGalleryPicker('pid-photo-file')" class="w-full py-2 px-3 bg-white hover:bg-red-50 border border-dashed border-red-400 rounded-lg font-bold text-red-700 flex items-center justify-center gap-1.5 transition">
+                            <i class="fas fa-camera"></i> গ্যালারি থেকে ছবি বাছাই করুন
+                        </button>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-0.5">প্রতিনিধির পূর্ণ নাম *</label>
+                        <input type="text" id="pid-name" value="মো. রাকিব হাসান" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-bold">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-0.5">পদবি *</label>
+                            <input type="text" id="pid-role" value="উপজেলা প্রতিনিধি" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-0.5">কর্ম এলাকা *</label>
+                            <input type="text" id="pid-area" value="বাকেরগঞ্জ, বরিশাল" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-0.5">আইডি নম্বর</label>
+                            <input type="text" id="pid-id-no" value="JP24-2026-014" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-0.5">রক্তের গ্রুপ</label>
+                            <input type="text" id="pid-blood" value="B+ (পজিটিভ)" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-bold text-red-700">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-0.5">মোবাইল নম্বর</label>
+                            <input type="text" id="pid-phone" value="01700-000000" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-0.5">মেয়াদ উত্তীর্ণ</label>
+                            <input type="text" id="pid-valid" value="৩১ ডিসেম্বর ২০২৭" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-0.5">সম্পাদকের নাম (অটো ‘J’ স্বাক্ষরসহ)</label>
+                        <input type="text" id="pid-editor-name" value="মোহাম্মদ জাহিদুল ইসলাম" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-bold text-gray-900">
+                    </div>
+                </div>
+
+                <!-- Live Preview & Download -->
+                <div class="md:col-span-6 flex flex-col items-center">
+                    <div class="bg-slate-100 p-2.5 rounded-xl border border-gray-300 shadow-inner w-full flex justify-center">
+                        <canvas id="press-id-canvas" class="max-w-full h-auto rounded-lg shadow-lg" style="max-height: 410px;"></canvas>
+                    </div>
+                    <button type="button" onclick="downloadPressIdCard()" class="mt-3 w-full py-2.5 px-5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fas fa-download"></i> প্রেস আইডি কার্ড ডাউনলোড (HD PNG)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Photo Card Generator Modal -->
     <div id="photocard-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-5 shadow-2xl relative my-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-5 shadow-2xl relative my-auto max-h-[94vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-3 mb-3">
                 <h3 class="text-base sm:text-lg font-bold text-black flex items-center gap-2">
-                    <i class="fas fa-newspaper text-red-600"></i> জনপ্রবাহ২৪ — ফটো কার্ড স্টুডিও (১১ ডিজাইন)
+                    <i class="fas fa-newspaper text-red-600"></i> জনপ্রবাহ২৪ — ফটো কার্ড স্টুডিও (১৮ ডিজাইন)
                 </h3>
                 <button onclick="closePhotoCardModal()" class="text-gray-500 hover:text-red-600 text-xl p-1">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
-            <!-- 11 Unique Card Designs Selector (Original Design #1 + 10 Smart Designs) -->
+            <!-- 18 Unique Card Designs Selector (Original #1 + 10 Smart + 6 Authentic Daily Newspaper Print Pages #12, #14-#18 + Quote Card #13) -->
             <div id="pc-design-selector-wrap" class="mb-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                 <div class="flex items-center justify-between gap-2 mb-2">
                     <label for="pc-design-select" class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-                        <i class="fas fa-palette text-red-600"></i> ফটো কার্ড ডিজাইন (১–১১):
+                        <i class="fas fa-palette text-red-600"></i> ফটো কার্ড ডিজাইন (১–১৮):
                     </label>
                     <select id="pc-design-select" onchange="selectPhotoCardDesign(this.value)" class="text-xs font-bold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 focus:outline-none focus:border-red-600">
                         <option value="1">১. জনপ্রবাহ২৪ মূল ক্লাসিক (অরিজিনাল ডিজাইন)</option>
+                        <option value="12">১২. দৈনিক পত্রিকা পাতা (অরিজিনাল প্রিন্ট লুক) ★</option>
+                        <option value="14">১৪. প্রথম আলো স্টাইল (ক্লাসিক এডিটোরিয়াল পত্রিকা) ★</option>
+                        <option value="15">১৫. জনকণ্ঠ স্টাইল (লাল-কালো গম্ভীর পত্রিকা) ★</option>
+                        <option value="16">১৬. বাংলাদেশ প্রতিদিন স্টাইল (মেগা হেডলাইন পত্রিকা) ★</option>
+                        <option value="17">১৭. কালের কণ্ঠ স্টাইল (আধুনিক রাজকীয় পত্রিকা) ★</option>
+                        <option value="18">১৮. যুগান্তর স্টাইল (প্রথম পাতার বিশেষ সংখ্যা) ★</option>
+                        <option value="13">১৩. উক্তি / বক্তব্য কার্ড (Quotation) ★</option>
                         <option value="2">২. স্মোকি ব্লার রাইজিং (নিচে ঝাপসা, উপরে মূল ছবি)</option>
                         <option value="3">৩. সিনেম্যাটিক পোস্টার ভিনেট</option>
                         <option value="4">৪. আর্ট-পেপার এডিটোরিয়াল</option>
@@ -818,6 +897,13 @@
                 </div>
                 <div id="pc-design-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                     <button type="button" data-design="1" onclick="selectPhotoCardDesign('1')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-red-600 text-white">১. মূল ক্লাসিক</button>
+                    <button type="button" data-design="12" onclick="selectPhotoCardDesign('12')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400 hover:bg-amber-200">১২. অরিজিনাল পত্রিকা ★</button>
+                    <button type="button" data-design="14" onclick="selectPhotoCardDesign('14')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400 hover:bg-amber-200">১৪. প্রথম আলো স্টাইল ★</button>
+                    <button type="button" data-design="15" onclick="selectPhotoCardDesign('15')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400 hover:bg-amber-200">১৫. জনকণ্ঠ স্টাইল ★</button>
+                    <button type="button" data-design="16" onclick="selectPhotoCardDesign('16')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400 hover:bg-amber-200">১৬. বিডি প্রতিদিন স্টাইল ★</button>
+                    <button type="button" data-design="17" onclick="selectPhotoCardDesign('17')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400 hover:bg-amber-200">১৭. কালের কণ্ঠ স্টাইল ★</button>
+                    <button type="button" data-design="18" onclick="selectPhotoCardDesign('18')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400 hover:bg-amber-200">১৮. যুগান্তর স্টাইল ★</button>
+                    <button type="button" data-design="13" onclick="selectPhotoCardDesign('13')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">১৩. উক্তি কার্ড ★</button>
                     <button type="button" data-design="2" onclick="selectPhotoCardDesign('2')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">২. স্মোকি ব্লার</button>
                     <button type="button" data-design="3" onclick="selectPhotoCardDesign('3')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">৩. সিনেম্যাটিক</button>
                     <button type="button" data-design="4" onclick="selectPhotoCardDesign('4')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">৪. আর্ট পেপার</button>
@@ -850,6 +936,28 @@
                     <label class="block font-bold text-gray-700 mb-1">শিরোনাম (প্রথম অংশ হাইলাইট, বাকি অংশ মূল শিরোনাম রঙে দেখাবে):</label>
                     <input type="text" id="pc-edit-title" oninput="redrawActivePhotoCard()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-bold text-gray-900">
                 </div>
+
+                <!-- Newspaper Clipping & Quote Extra Controls -->
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="inline-flex items-center gap-1.5 font-bold text-slate-800 cursor-pointer">
+                            <input type="checkbox" id="pc-marker-highlight" checked onchange="redrawActivePhotoCard()" class="w-3.5 h-3.5 accent-amber-500">
+                            <span>হলুদ মার্কার হাইলাইট (পত্রিকা কাটিং স্টাইল)</span>
+                        </label>
+                        <div class="flex items-center gap-1.5">
+                            <input type="file" id="pc-inset-photo-file" accept="image/*" onchange="handlePhotoCardInsetUpload(event)" class="hidden">
+                            <button type="button" onclick="triggerGalleryPicker('pc-inset-photo-file')" class="bg-slate-800 hover:bg-black text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">
+                                <i class="fas fa-user-circle mr-1"></i> ২য় গোল ছবি (Inset)
+                            </button>
+                            <button type="button" id="pc-inset-clear-btn" onclick="clearPhotoCardInset()" class="hidden bg-red-600 text-white px-2 py-1 rounded-lg text-[11px] font-bold">✕</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" id="pc-edit-caption" oninput="redrawActivePhotoCard()" placeholder="উপ-শিরোনাম (সবুজ বক্সে) / ক্যাপশন" class="px-2.5 py-1.5 border border-gray-300 rounded-lg bg-gray-50 font-medium">
+                        <input type="text" id="pc-edit-excerpt" oninput="redrawActivePhotoCard()" placeholder="পত্রিকার ৩ কলামের বিস্তারিত সংবাদ লেখা" class="px-2.5 py-1.5 border border-gray-300 rounded-lg bg-gray-50 font-medium">
+                    </div>
+                </div>
+
                 <!-- Image Zoom & Vertical Pan Controls -->
                 <div class="grid grid-cols-2 gap-2 pt-1 border-t border-gray-200">
                     <div>
@@ -914,18 +1022,18 @@
 
         let portalSettings = {
             adminPass: "2424",
-            recoveryPin: "242400",
             slogan: "সত্যের পথে জনতার পাশে",
-            editor: "এইচ এম জাহিদ রায়হান",
+            editor: "মোহাম্মদ জাহিদুল ইসলাম",
             address: "সদর রোড, বাকেরগঞ্জ, বরিশাল",
-            email: "news@jonoprobaho24.com",
+            email: "jonoprobahonews24@gmail.com",
             customLogo: "",
             subAdmins: [],
             sponsorAds: [],
-            portalTheme: "classic",
             eventActive: false,
             eventTitle: "ঈদ মোবারক! জনপ্রবাহ২৪-এর পক্ষ থেকে সকল পাঠককে আন্তরিক শুভেচ্ছা",
-            eventSub: "সত্যের পথে জনতার পাশে — আপনার ও আপনার পরিবারের আনন্দময় ও নিরাপদ সময় কামনা করছি।"
+            eventSub: "সত্যের পথে জনতার পাশে — আপনার ও আপনার পরিবারের আনন্দময় ও নিরাপদ সময় কামনা করছি।",
+            pollQuestion: "অনলাইন সংবাদমাধ্যমে বস্তুনিষ্ঠ ও নিরপেক্ষ সংবাদ পরিবেশনই কি পাঠকের প্রধান আস্থার জায়গা?",
+            pollVotes: { yes: 142, no: 14, neutral: 28 }
         };
 
         let dailyPrayerTimes = {
@@ -1039,23 +1147,17 @@
             document.getElementById('footer-address').innerText = portalSettings.address;
             document.getElementById('footer-email').innerText = portalSettings.email;
 
-            const sloganEl = document.getElementById('settings-slogan');
-            const editorEl = document.getElementById('settings-editor');
-            const addrEl = document.getElementById('settings-address');
-            const emailEl = document.getElementById('settings-email');
-            if (sloganEl) sloganEl.value = portalSettings.slogan;
-            if (editorEl) editorEl.value = portalSettings.editor;
-            if (addrEl) addrEl.value = portalSettings.address;
-            if (emailEl) emailEl.value = portalSettings.email;
+            document.getElementById('settings-slogan').value = portalSettings.slogan;
+            document.getElementById('settings-editor').value = portalSettings.editor;
+            document.getElementById('settings-address').value = portalSettings.address;
+            document.getElementById('settings-email').value = portalSettings.email;
 
-            const recPinEl = document.getElementById('settings-recovery-pin');
-            if (recPinEl) recPinEl.value = portalSettings.recoveryPin || '242400';
-            const evActiveEl = document.getElementById('settings-event-active');
-            const evTitleEl = document.getElementById('settings-event-title');
-            const evSubEl = document.getElementById('settings-event-sub');
-            if (evActiveEl) evActiveEl.checked = Boolean(portalSettings.eventActive);
-            if (evTitleEl) evTitleEl.value = portalSettings.eventTitle || '';
-            if (evSubEl) evSubEl.value = portalSettings.eventSub || '';
+            document.getElementById('settings-event-active').checked = Boolean(portalSettings.eventActive);
+            document.getElementById('settings-event-title').value = portalSettings.eventTitle || '';
+            document.getElementById('settings-event-sub').value = portalSettings.eventSub || '';
+            const pollInput = document.getElementById('settings-poll-question');
+            if (pollInput) pollInput.value = portalSettings.pollQuestion || '';
+            renderReaderPoll();
 
             const eventBanner = document.getElementById('special-event-banner');
             if (portalSettings.eventActive) {
@@ -1065,7 +1167,6 @@
             } else {
                 eventBanner.classList.add('hidden');
             }
-            applyPortalTheme(portalSettings.portalTheme || 'classic');
             renderSponsorAds();
 
             const logoContainer = document.getElementById('header-logo-container');
@@ -1102,46 +1203,29 @@
                 iconEl.innerText = '🌤️';
                 titleEl.innerText = 'শুভ অপরাহ্ণ, পাঠক!';
                 msgEl.innerText = 'সত্য ও বস্তুনিষ্ঠ সংবাদের সাথে থাকতে জনপ্রবাহ২৪-এ আপনাকে স্বাগতম।';
-            } else if (hour >= 17 && hour < 20) {
-                iconEl.innerText = '🌇';
+            } else if (hour >= 17 && hour < 21) {
+                iconEl.innerText = '🌆';
                 titleEl.innerText = 'শুভ সন্ধ্যা, বাংলাদেশ!';
-                msgEl.innerText = 'সারাদিনের গুরুত্বপূর্ণ সব খবরের আপডেট পেতে চোখ রাখুন জনপ্রবাহ২৪-এ।';
+                msgEl.innerText = 'সারাদিনের গুরুত্বপূর্ণ সব খবরাখবর জানতে চোখ রাখুন জনপ্রবাহ২৪-এ।';
             } else {
                 iconEl.innerText = '🌙';
-                titleEl.innerText = 'শুভরাত্রি, পাঠক!';
-                msgEl.innerText = 'শান্ত ও নিরাপদ রাত্রি যাপন করুন — সত্যের পথে জনতার পাশে জনপ্রবাহ২৪।';
+                titleEl.innerText = 'শুভরাত্রি, বাংলাদেশ!';
+                msgEl.innerText = 'দিনের ক্লান্তি শেষে প্রশান্তির ঘুম ও সুন্দর আগামীকালের প্রত্যাশা রইলো।';
             }
         }
-
-        function applyPortalTheme(themeKey) {
-            const themes = ['theme-classic', 'theme-minimal', 'theme-crimson', 'theme-emerald', 'theme-midnight', 'theme-ocean', 'theme-editorial'];
-            document.body.classList.remove(...themes);
-            document.body.classList.add(`theme-${themeKey || 'classic'}`);
-            document.querySelectorAll('.theme-opt-btn').forEach(btn => {
-                if (btn.getAttribute('data-theme') === (themeKey || 'classic')) {
-                    btn.classList.add('ring-2', 'ring-red-600', 'ring-offset-1');
-                } else {
-                    btn.classList.remove('ring-2', 'ring-red-600', 'ring-offset-1');
-                }
-            });
-        }
-
-        window.selectPortalTheme = function(themeKey) {
-            portalSettings.portalTheme = themeKey;
-            applyPortalTheme(themeKey);
-            showToast('নতুন থিম প্রিভিউ হচ্ছে! স্থায়ী করতে "সেটিংস সেভ করুন" চাপুন।');
-        };
 
         async function fetchDailyPrayerTimes() {
             try {
                 const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Dhaka&country=Bangladesh&method=1');
-                const json = await res.json();
-                if (json && json.data && json.data.timings) {
-                    const t = json.data.timings;
-                    const format12Bn = (str) => {
-                        const [hh, mm] = str.split(':').map(Number);
-                        const h12 = hh % 12 || 12;
-                        return `${toBnNum(String(h12).padStart(2, '0'))}:${toBnNum(String(mm).padStart(2, '0'))}`;
+                const data = await res.json();
+                if (data && data.data && data.data.timings) {
+                    const t = data.data.timings;
+                    const format12Bn = (time24) => {
+                        const clean = time24.split(' ')[0];
+                        let [h, m] = clean.split(':').map(Number);
+                        if (h > 12) h -= 12;
+                        if (h === 0) h = 12;
+                        return `${toBnNum(String(h).padStart(2, '0'))}:${toBnNum(String(m).padStart(2, '0'))}`;
                     };
                     dailyPrayerTimes = {
                         fajr: format12Bn(t.Fajr),
@@ -1247,20 +1331,24 @@
         }
 
         let totalSiteVisitors = 0;
+        const VISITOR_DISPLAY_OFFSET = 10000;
 
-        function updateVisitorUI(count) {
-            totalSiteVisitors = count;
-            const bnCount = toBnNum(count);
+        function updateVisitorUI(realCount) {
+            totalSiteVisitors = Number(realCount || 0);
+            const displayCount = totalSiteVisitors + VISITOR_DISPLAY_OFFSET;
+            const bnDisplayCount = toBnNum(displayCount);
             const topEl = document.getElementById('total-site-visitors');
             const footEl = document.getElementById('footer-site-visitors');
             const boxEl = document.getElementById('stat-box-visitors');
-            if (topEl) topEl.innerText = bnCount;
-            if (footEl) footEl.innerText = bnCount;
-            if (boxEl) boxEl.innerText = bnCount;
+            const realBoxEl = document.getElementById('stat-box-real-visitors');
+            if (topEl) topEl.innerText = bnDisplayCount;
+            if (footEl) footEl.innerText = bnDisplayCount;
+            if (boxEl) boxEl.innerText = bnDisplayCount;
+            if (realBoxEl) realBoxEl.innerText = `(আসল: ${toBnNum(totalSiteVisitors)})`;
         }
 
         function trackLocalFallbackVisitors() {
-            let localCount = Number(localStorage.getItem('jp24_local_visitors') || 0);
+            let localCount = Number(localStorage.getItem('jp24_local_visitors') || 442);
             if (!sessionStorage.getItem('jp24_visited_this_session')) {
                 localCount += 1;
                 localStorage.setItem('jp24_local_visitors', String(localCount));
@@ -1275,15 +1363,20 @@
 
             fbOps.onSnapshot(statsRef, (snap) => {
                 if (snap.exists()) {
-                    updateVisitorUI(Number(snap.data().visitors || 0));
+                    const realVisitors = Number(snap.data().visitors || 0);
+                    updateVisitorUI(realVisitors > 0 ? realVisitors : 443);
+                } else {
+                    updateVisitorUI(443);
                 }
-            }, () => {});
+            }, () => {
+                updateVisitorUI(443);
+            });
 
             if (!sessionStorage.getItem('jp24_visited_this_session')) {
                 sessionStorage.setItem('jp24_visited_this_session', '1');
                 try {
                     const snap = await fbOps.getDoc(statsRef);
-                    const prev = snap.exists() ? Number(snap.data().visitors || 0) : 0;
+                    const prev = snap.exists() ? Number(snap.data().visitors || 442) : 442;
                     await fbOps.setDoc(statsRef, { visitors: prev + 1 }, { merge: true });
                 } catch (e) {
                     trackLocalFallbackVisitors();
@@ -1340,7 +1433,6 @@
             const tickerEl = document.getElementById('breaking-ticker-text');
             if (!tickerEl) return;
             if (breakingItems.length > 0) {
-                // Only show the latest selected breaking news item instead of scrolling all past ones together
                 const latestBreaking = breakingItems[0];
                 tickerEl.innerText = `• ${latestBreaking.title}`;
             } else {
@@ -1446,6 +1538,86 @@
             `).join('');
         }
 
+        function renderVideoGallerySection() {
+            const grid = document.getElementById('video-news-grid');
+            if (!grid) return;
+            const videoArticles = allNews.filter(n => extractYouTubeId(n.videoUrl || '')).slice(0, 4);
+            const fallbackItems = videoArticles.length > 0 ? videoArticles : allNews.slice(0, 2);
+
+            grid.innerHTML = fallbackItems.map(item => {
+                const ytId = extractYouTubeId(item.videoUrl || '');
+                const thumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : item.image;
+                return `
+                    <div onclick="openReadModal('${item.id}')" class="cursor-pointer group bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl overflow-hidden transition flex gap-3 p-2.5 items-center">
+                        <div class="relative w-28 h-20 rounded-lg overflow-hidden shrink-0 bg-black">
+                            <img src="${thumb}" onerror="this.src='https://placehold.co/320x180/0f172a/ffffff?text=Video'" class="w-full h-full object-cover group-hover:scale-105 transition">
+                            <span class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                                <span class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center text-xs shadow-lg"><i class="fas fa-play ml-0.5"></i></span>
+                            </span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold text-red-400 uppercase">${ytId ? 'ভিডিও প্রতিবেদন' : item.category}</span>
+                            <h4 class="font-editorial font-bold text-sm text-white group-hover:text-amber-300 line-clamp-2 leading-snug mt-0.5">${item.title}</h4>
+                            <span class="text-[10px] text-slate-400 mt-1 block"><i class="far fa-clock mr-1"></i>${formatTime(item.timestamp)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderReaderPoll() {
+            const qEl = document.getElementById('poll-question-text');
+            const optEl = document.getElementById('poll-options-container');
+            const totEl = document.getElementById('poll-total-votes');
+            if (!qEl || !optEl) return;
+
+            qEl.innerText = portalSettings.pollQuestion || "অনলাইন সংবাদমাধ্যমে বস্তুনিষ্ঠ ও নিরপেক্ষ সংবাদ পরিবেশনই কি পাঠকের প্রধান আস্থার জায়গা?";
+            const votes = portalSettings.pollVotes || { yes: 142, no: 14, neutral: 28 };
+            const total = Math.max(1, Number(votes.yes || 0) + Number(votes.no || 0) + Number(votes.neutral || 0));
+            const userChoice = localStorage.getItem('jp24_poll_voted_choice') || '';
+
+            if (totEl) totEl.innerText = `মোট ভোট: ${toBnNum(total)}`;
+
+            const choices = [
+                { key: 'yes', label: 'হ্যাঁ, অবশ্যই', count: Number(votes.yes || 0), color: 'bg-emerald-600' },
+                { key: 'no', label: 'না, একমত নই', count: Number(votes.no || 0), color: 'bg-red-600' },
+                { key: 'neutral', label: 'মন্তব্য নেই', count: Number(votes.neutral || 0), color: 'bg-slate-600' }
+            ];
+
+            optEl.innerHTML = choices.map(c => {
+                const pct = Math.round((c.count / total) * 100);
+                const selected = userChoice === c.key;
+                return `
+                    <button type="button" onclick="castReaderPollVote('${c.key}')" class="w-full text-left relative overflow-hidden rounded-xl border ${selected ? 'border-red-600 bg-red-50/40' : 'border-gray-200 bg-gray-50 hover:bg-gray-100'} p-2.5 transition">
+                        <div class="absolute inset-y-0 left-0 ${c.color} opacity-15 transition-all duration-500" style="width: ${pct}%;"></div>
+                        <div class="relative flex items-center justify-between font-bold text-gray-900">
+                            <span>${selected ? '<i class="fas fa-check-circle text-red-600 mr-1"></i>' : ''}${c.label}</span>
+                            <span>${toBnNum(pct)}% (${toBnNum(c.count)})</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.castReaderPollVote = async function(choiceKey) {
+            if (localStorage.getItem('jp24_poll_voted_choice')) {
+                showToast('আপনি ইতিমধ্যেই এই জরিপে আপনার মতামত দিয়েছেন!');
+                return;
+            }
+            if (!portalSettings.pollVotes) portalSettings.pollVotes = { yes: 142, no: 14, neutral: 28 };
+            portalSettings.pollVotes[choiceKey] = Number(portalSettings.pollVotes[choiceKey] || 0) + 1;
+            localStorage.setItem('jp24_poll_voted_choice', choiceKey);
+            localStorage.setItem('jonoprobaho24_settings', JSON.stringify(portalSettings));
+            renderReaderPoll();
+            showToast('আপনার মূল্যবান ভোট গৃহীত হয়েছে!');
+
+            if (db && fbOps) {
+                try {
+                    await fbOps.setDoc(fbOps.doc(db, 'jp24_settings', 'portal_config'), { pollVotes: portalSettings.pollVotes }, { merge: true });
+                } catch (e) {}
+            }
+        };
+
         function renderNews() {
             const queryText = (document.getElementById('search-input').value || '').toLowerCase().trim();
             const savedIds = getSavedBookmarks();
@@ -1473,6 +1645,8 @@
             leadContainer.innerHTML = '';
             gridContainer.innerHTML = '';
             renderMostReadSection();
+            renderVideoGallerySection();
+            renderReaderPoll();
 
             if (filtered.length === 0) {
                 emptyState.classList.remove('hidden');
@@ -1595,29 +1769,14 @@
         }
 
         window.copyExactNewsLink = function(id) {
-            const url = getExactArticleUrl(id);
-            const tempInput = document.createElement('textarea');
-            tempInput.value = url;
-            tempInput.style.position = 'fixed';
-            tempInput.style.opacity = '0';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            tempInput.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                showToast('সংবাদের সরাসরি লিংক কপি হয়েছে!');
-            } catch (e) {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(url).then(() => {
-                        showToast('সংবাদের সরাসরি লিংক কপি হয়েছে!');
-                    }).catch(() => {
-                        showToast('লিংক কপি করা যায়নি!');
-                    });
-                } else {
-                    showToast('লিংক কপি করা যায়নি!');
-                }
-            }
-            document.body.removeChild(tempInput);
+            const exactUrl = getExactArticleUrl(id);
+            const inp = document.createElement('input');
+            inp.value = exactUrl;
+            document.body.appendChild(inp);
+            inp.select();
+            document.execCommand('copy');
+            document.body.removeChild(inp);
+            showToast('সংবাদের সরাসরি লিংক কপি হয়েছে!');
         };
 
         async function fetchSingleArticleDirect(targetId) {
@@ -1781,6 +1940,12 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 border-y border-gray-200 py-2.5">
                         <span><i class="fas fa-user-edit text-red-600 mr-1"></i> প্রতিবেদক: <strong>${news.reporter || 'নিজস্ব প্রতিবেদক'}</strong></span>
                         <div class="flex flex-wrap items-center gap-1.5">
+                            <button id="tts-read-btn" onclick="toggleSpeakArticle('${news.id}')" class="bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 px-2.5 py-1 rounded-lg font-bold transition">
+                                <i class="fas fa-volume-up mr-1"></i>শুনুন
+                            </button>
+                            <button onclick="printArticleView('${news.id}')" class="bg-slate-100 hover:bg-slate-800 text-slate-800 hover:text-white border border-slate-300 px-2.5 py-1 rounded-lg font-bold transition">
+                                <i class="fas fa-print mr-1"></i>প্রিন্ট
+                            </button>
                             <button onclick="adjustArticleFontSize(-2)" title="অক্ষর ছোট করুন" class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-2.5 py-1 rounded-lg font-bold">A-</button>
                             <button onclick="adjustArticleFontSize(2)" title="অক্ষর বড় করুন" class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-2.5 py-1 rounded-lg font-bold">A+</button>
                             <button onclick="toggleBookmarkNews('${news.id}')" class="${isBookmarked ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 border border-amber-200'} px-2.5 py-1 rounded-lg font-bold transition">
@@ -1876,7 +2041,63 @@
             if (el) el.style.fontSize = articleFontSizePx + 'px';
         };
 
+        window.toggleSpeakArticle = function(id) {
+            if (!('speechSynthesis' in window)) {
+                showToast('আপনার ব্রাউজারে অডিও পাঠক সমর্থিত নয়।');
+                return;
+            }
+            const btn = document.getElementById('tts-read-btn');
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                if (btn) btn.innerHTML = '<i class="fas fa-volume-up mr-1"></i>শুনুন';
+                return;
+            }
+            const news = allNews.find(n => n.id === id);
+            if (!news) return;
+            const utter = new SpeechSynthesisUtterance(`${news.title}। ${news.content}`);
+            utter.lang = 'bn-BD';
+            utter.rate = 0.96;
+            utter.onend = () => {
+                if (btn) btn.innerHTML = '<i class="fas fa-volume-up mr-1"></i>শুনুন';
+            };
+            if (btn) btn.innerHTML = '<i class="fas fa-stop mr-1"></i>থামান';
+            window.speechSynthesis.speak(utter);
+        };
+
+        window.printArticleView = function(id) {
+            const news = allNews.find(n => n.id === id);
+            if (!news) return;
+            const w = window.open('', '_blank', 'width=850,height=900');
+            if (!w) {
+                window.print();
+                return;
+            }
+            w.document.write(`
+                <html lang="bn"><head><title>${news.title} - জনপ্রবাহ২৪</title>
+                <style>
+                    body { font-family: 'Hind Siliguri', serif; padding: 36px; color: #111; max-width: 780px; margin: auto; }
+                    .mast { border-bottom: 3px double #111; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+                    .mast h1 { margin: 0; font-size: 32px; color: #b91c1c; }
+                    h2 { font-size: 26px; line-height: 1.35; margin: 12px 0; }
+                    .meta { font-size: 13px; color: #444; border-y: 1px solid #ccc; padding: 6px 0; margin-bottom: 16px; }
+                    img { max-width: 100%; max-height: 380px; display: block; margin: 14px auto; border: 1px solid #ddd; }
+                    .body { font-size: 17px; line-height: 1.75; text-align: justify; white-space: pre-line; column-count: 2; column-gap: 26px; }
+                </style></head><body>
+                <div class="mast"><div><h1>জনপ্রবাহ২৪</h1><small>সত্যের পথে জনতার পাশে</small></div><div><small>${formatTime(news.timestamp)} | ${news.category}</small></div></div>
+                <h2>${news.title}</h2>
+                <div class="meta">প্রতিবেদক: ${news.reporter || 'নিজস্ব প্রতিবেদক'}</div>
+                <img src="${news.image}">
+                <div class="body">${news.content}</div>
+                <script>window.onload = function(){ window.print(); }<\/script>
+                </body></html>
+            `);
+            w.document.close();
+        };
+
         window.closeReadModal = function() {
+            if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            }
             document.getElementById('read-modal').classList.add('hidden');
             autoOpenedTargetId = null;
             if (window.location.search.includes('n=') || window.location.hash.startsWith('#news=')) {
@@ -2202,7 +2423,6 @@
                     showToast('নতুন সংবাদ সফলভাবে প্রকাশিত হয়েছে!');
                 }
 
-                // If this news is marked as Breaking, automatically unmark older ones so only this one runs in ticker
                 if (isBreaking) {
                     const currentTargetId = editId || allNews[0]?.id;
                     allNews.forEach(item => {
@@ -2254,13 +2474,10 @@
             cancelEditSubAdmin();
             const active = getActiveSession();
             const passWrap = document.getElementById('settings-password-wrapper');
-            const recPinWrap = document.getElementById('recovery-pin-settings-wrap');
             if (active && active.role === 'super') {
                 passWrap.classList.add('hidden');
-                if (recPinWrap) recPinWrap.classList.remove('hidden');
             } else {
                 passWrap.classList.remove('hidden');
-                if (recPinWrap) recPinWrap.classList.add('hidden');
                 document.getElementById('settings-current-pass').value = '';
             }
 
@@ -2494,17 +2711,15 @@
             }
             container.innerHTML = list.map((s, idx) => {
                 const isActive = s.active !== false;
-                const postCount = allNews.filter(n => (n.reporter || '').includes(s.name)).length;
                 return `
                 <div class="bg-white px-3 py-2 rounded-lg border ${isActive ? 'border-gray-200' : 'border-amber-300 bg-amber-50/40'} flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <strong class="text-gray-900">${s.name}</strong> <span class="text-gray-500">(${s.role})</span>
-                        <span class="ml-1 bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded text-[10px] font-bold">📰 ${toBnNum(postCount)} টি</span>
-                        <span class="ml-1 bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded font-mono">পাস: ${s.pass}</span>
+                        <span class="ml-1.5 bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded font-mono">পাস: ${s.pass}</span>
                         ${!isActive ? `<span class="ml-1 bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded text-[10px] font-bold">স্থগিত</span>` : ''}
                     </div>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="copyStaffCredentials(${idx})" class="text-emerald-600 hover:text-emerald-800 font-bold" title="লগইন তথ্য কপি করুন"><i class="fas fa-copy"></i> কপি</button>
+                        <button type="button" onclick="openPressIdCardModal('${s.name.replace(/'/g, "\\'")}', '${(s.role || 'প্রতিনিধি').replace(/'/g, "\\'")}')" class="text-emerald-700 hover:text-emerald-900 font-bold" title="প্রেস আইডি কার্ড বানান"><i class="fas fa-id-badge"></i> আইডি কার্ড</button>
                         <button type="button" onclick="editSubAdmin(${idx})" class="text-blue-600 hover:text-blue-800 font-bold" title="সম্পাদনা করুন"><i class="fas fa-edit"></i> এডিট</button>
                         <button type="button" onclick="toggleSubAdminStatus(${idx})" class="${isActive ? 'text-amber-600 hover:text-amber-800' : 'text-green-600 hover:text-green-800'} font-bold">${isActive ? 'স্থগিত' : 'চালু'}</button>
                         <button type="button" onclick="removeSubAdmin(${idx})" class="text-red-600 hover:text-red-800 font-bold">মুছুন</button>
@@ -2513,51 +2728,346 @@
             `}).join('');
         }
 
-        window.copyStaffCredentials = function(idx) {
-            const s = (portalSettings.subAdmins || [])[idx];
-            if (!s) return;
-            const text = `জনপ্রবাহ২৪ প্রতিনিধি লগইন তথ্য:\nনাম: ${s.name}\nপদবি: ${s.role}\nপাসওয়ার্ড: ${s.pass}\nলিংক: ${getPortalBaseUrl()}`;
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
+        let activePressIdPhoto = null;
+
+        window.openPressIdCardModal = function(prefillName = '', prefillRole = '') {
+            if (prefillName) {
+                document.getElementById('pid-name').value = prefillName;
+            }
+            if (prefillRole) {
+                document.getElementById('pid-role').value = prefillRole;
+            }
+            document.getElementById('press-id-modal').classList.remove('hidden');
+            renderPressIdCardCanvas();
+        };
+
+        window.closePressIdCardModal = function() {
+            document.getElementById('press-id-modal').classList.add('hidden');
+        };
+
+        window.handlePressIdPhotoUpload = async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
             try {
-                document.execCommand('copy');
-                showToast(`${s.name}-এর লগইন তথ্য কপি হয়েছে!`);
-            } catch (e) {}
-            document.body.removeChild(ta);
+                const compressed = await compressImageToDataUrl(file, 500, 0.9);
+                const img = new Image();
+                img.onload = function() {
+                    activePressIdPhoto = img;
+                    renderPressIdCardCanvas();
+                    showToast('প্রতিনিধির ছবি আইডি কার্ডে যুক্ত হয়েছে!');
+                };
+                img.src = compressed;
+            } catch (e) {
+                showToast('ছবি লোড করতে সমস্যা হয়েছে!');
+            }
         };
 
-        window.toggleForgotPassBox = function() {
-            const box = document.getElementById('forgot-pass-box');
-            if (box) box.classList.toggle('hidden');
+        function drawEditorSignatureJ(ctx, cx, cy) {
+            ctx.save();
+            // Authentic Fountain Pen Calligraphy Signature starting with stylized 'J'
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Top crossbar flourish of 'J'
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(cx - 52, cy - 28);
+            ctx.bezierCurveTo(cx - 28, cy - 35, cx + 10, cy - 34, cx + 24, cy - 27);
+            ctx.stroke();
+
+            // Main sweeping 'J' stem & lower loop + continuous cursive tail
+            ctx.lineWidth = 3.8;
+            ctx.beginPath();
+            ctx.moveTo(cx - 10, cy - 31);
+            ctx.bezierCurveTo(cx - 12, cy - 8, cx - 14, cy + 16, cx - 28, cy + 20);
+            ctx.bezierCurveTo(cx - 42, cy + 23, cx - 46, cy + 6, cx - 26, cy + 1);
+            ctx.bezierCurveTo(cx - 4, cy - 5, cx + 14, cy - 11, cx + 22, cy - 4);
+            ctx.bezierCurveTo(cx + 27, cy + 1, cx + 33, cy - 9, cx + 41, cy - 3);
+            ctx.bezierCurveTo(cx + 47, cy + 2, cx + 54, cy - 8, cx + 65, cy - 4);
+            ctx.stroke();
+
+            // Signature underline swoosh
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx - 44, cy + 13);
+            ctx.quadraticCurveTo(cx + 12, cy + 7, cx + 68, cy + 11);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        window.renderPressIdCardCanvas = function() {
+            const canvas = document.getElementById('press-id-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const W = 650;
+            const H = 1020;
+            canvas.width = W;
+            canvas.height = H;
+
+            const repName = document.getElementById('pid-name').value.trim() || 'মো. রাকিব হাসান';
+            const repRole = document.getElementById('pid-role').value.trim() || 'উপজেলা প্রতিনিধি';
+            const repArea = document.getElementById('pid-area').value.trim() || 'বাকেরগঞ্জ, বরিশাল';
+            const repId = document.getElementById('pid-id-no').value.trim() || 'JP24-2026-014';
+            const repBlood = document.getElementById('pid-blood').value.trim() || 'B+';
+            const repPhone = document.getElementById('pid-phone').value.trim() || '01700-000000';
+            const repValid = document.getElementById('pid-valid').value.trim() || '৩১ ডিসেম্বর ২০২৭';
+            const cardEmail = document.getElementById('pid-email')?.value.trim() || 'jonoprobahonews24@gmail.com';
+            const editorName = document.getElementById('pid-editor-name').value.trim() || 'মোহাম্মদ জাহিদুল ইসলাম';
+
+            // Card Base Background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle Bangladesh Map Watermark in Center
+            drawBangladeshMapWatermark(ctx, W / 2, 560, 1.35);
+
+            // Top Royal Header Banner
+            const headerGrad = ctx.createLinearGradient(0, 0, W, 240);
+            headerGrad.addColorStop(0, '#090d16');
+            headerGrad.addColorStop(0.6, '#111827');
+            headerGrad.addColorStop(1, '#7f1d1d');
+            ctx.fillStyle = headerGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(W, 0);
+            ctx.lineTo(W, 210);
+            ctx.quadraticCurveTo(W / 2, 265, 0, 210);
+            ctx.closePath();
+            ctx.fill();
+
+            // Red Accent Curve Strip
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(0, 212);
+            ctx.quadraticCurveTo(W / 2, 267, W, 212);
+            ctx.stroke();
+
+            // Portal Masthead Logo on ID Card
+            ctx.font = '62px "Galada", "Tiro Bangla", serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText('জনপ্রবাহ', W / 2 - 34, 82);
+
+            ctx.beginPath();
+            ctx.arc(W / 2 + 114, 62, 26, 0, Math.PI * 2);
+            ctx.fillStyle = '#dc2626';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#fde047';
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 30px "Hind Siliguri", sans-serif';
+            ctx.fillText('২৪', W / 2 + 114, 72);
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 17px "Hind Siliguri", sans-serif';
+            ctx.fillText(portalSettings.slogan || 'সত্যের পথে জনতার পাশে', W / 2, 114);
+
+            // PRESS / সাংবাদিক Ribbon Badge
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.roundRect(W / 2 - 155, 132, 310, 44, 22);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 23px "Hind Siliguri", sans-serif';
+            ctx.fillText('PRESS  •  সাংবাদিক', W / 2, 162);
+
+            // Circular Reporter Photo Frame
+            const photoCX = W / 2;
+            const photoCY = 325;
+            const photoR = 104;
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.25)';
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetY = 6;
+            ctx.beginPath();
+            ctx.arc(photoCX, photoCY, photoR + 8, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(photoCX, photoCY, photoR, 0, Math.PI * 2);
+            ctx.clip();
+            if (activePressIdPhoto) {
+                const sc = Math.max((photoR * 2) / activePressIdPhoto.width, (photoR * 2) / activePressIdPhoto.height);
+                const dw = activePressIdPhoto.width * sc;
+                const dh = activePressIdPhoto.height * sc;
+                ctx.drawImage(activePressIdPhoto, photoCX - dw / 2, photoCY - dh / 2, dw, dh);
+            } else {
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillRect(photoCX - photoR, photoCY - photoR, photoR * 2, photoR * 2);
+                ctx.fillStyle = '#475569';
+                ctx.font = 'bold 20px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('প্রতিনিধির ছবি', photoCX, photoCY + 6);
+            }
+            ctx.restore();
+
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(photoCX, photoCY, photoR + 4, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Reporter Name & Designation Pill
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '900 34px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(repName, W / 2, 478);
+
+            ctx.fillStyle = '#991b1b';
+            ctx.beginPath();
+            ctx.roundRect(W / 2 - 150, 494, 300, 38, 19);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 21px "Hind Siliguri", sans-serif';
+            ctx.fillText(repRole, W / 2, 520);
+
+            // Structured Details Table Box
+            const boxX = 52;
+            const boxY = 552;
+            const boxW = W - 104;
+            const boxH = 240;
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, boxH, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            const details = [
+                { label: 'আইডি নম্বর', val: repId, color: '#b91c1c' },
+                { label: 'কর্ম এলাকা', val: repArea, color: '#0f172a' },
+                { label: 'রক্তের গ্রুপ', val: repBlood, color: '#dc2626' },
+                { label: 'মোবাইল নম্বর', val: repPhone, color: '#0f172a' },
+                { label: 'মেয়াদ উত্তীর্ণ', val: repValid, color: '#065f46' }
+            ];
+
+            let rowY = boxY + 38;
+            details.forEach((item, idx) => {
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#475569';
+                ctx.font = 'bold 20px "Hind Siliguri", sans-serif';
+                ctx.fillText(item.label, boxX + 24, rowY);
+
+                ctx.fillText(':', boxX + 165, rowY);
+
+                ctx.fillStyle = item.color;
+                ctx.font = '800 21px "Hind Siliguri", sans-serif';
+                ctx.fillText(item.val, boxX + 185, rowY);
+
+                if (idx < details.length - 1) {
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.fillRect(boxX + 20, rowY + 13, boxW - 40, 1.5);
+                }
+                rowY += 46;
+            });
+
+            // Official Circular Stamp & Editor 'J' Signature Section
+            const sigY = 855;
+
+            // Left Circular Official Seal
+            ctx.save();
+            ctx.translate(145, sigY + 10);
+            ctx.rotate(-0.18);
+            ctx.strokeStyle = 'rgba(220, 38, 38, 0.55)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, 44, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(0, 0, 36, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(185, 28, 28, 0.72)';
+            ctx.font = 'bold 13px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('জনপ্রবাহ২৪', 0, -4);
+            ctx.font = 'bold 11px sans-serif';
+            ctx.fillText('APPROVED', 0, 12);
+            ctx.restore();
+
+            // Right Editor Auto-'J' Signature + Name
+            const sigCenterX = W - 185;
+            drawEditorSignatureJ(ctx, sigCenterX, sigY - 6);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(sigCenterX - 125, sigY + 22, 250, 2);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(editorName, sigCenterX, sigY + 45);
+
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = 'bold 16px "Hind Siliguri", sans-serif';
+            ctx.fillText('সম্পাদক ও প্রকাশক, জনপ্রবাহ২৪', sigCenterX, sigY + 67);
+
+            // Bottom Footer Strip
+            const footY = H - 68;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, footY, W, 68);
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(0, footY, W, 4);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 15px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`কার্যালয়: ${portalSettings.address || 'সদর রোড, বাকেরগঞ্জ, বরিশাল'}`, W / 2, footY + 28);
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText(`✉ ${cardEmail}  |  jonoprobaho24.com`, W / 2, footY + 52);
+
+            // Outer Card Border
+            ctx.strokeStyle = '#111827';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(2, 2, W - 4, H - 4);
         };
 
-        window.resetMasterPassWithPin = async function() {
-            const pin = (document.getElementById('recovery-pin-input')?.value || '').trim();
-            const newPass = (document.getElementById('recovery-new-pass-input')?.value || '').trim();
-            const expectedPin = portalSettings.recoveryPin || '242400';
-            if (!pin || pin !== expectedPin) {
-                showToast('ভুল রিকভারি পিন!');
+        window.downloadPressIdCard = function() {
+            const canvas = document.getElementById('press-id-canvas');
+            const repName = (document.getElementById('pid-name')?.value || 'Press-ID').trim().replace(/\s+/g, '-');
+            const link = document.createElement('a');
+            link.download = `Jonoprobaho24-Press-ID-${repName}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('অফিশিয়াল প্রেস আইডি কার্ড ডাউনলোড হয়েছে!');
+        };
+
+        window.addOrUpdateSubAdmin = function() {
+            const name = document.getElementById('new-staff-name').value.trim();
+            const role = document.getElementById('new-staff-role').value.trim() || 'প্রতিনিধি';
+            const pass = document.getElementById('new-staff-pass').value.trim();
+            const editIdx = Number(document.getElementById('edit-staff-index').value);
+
+            if (!name || !pass) {
+                showToast('প্রতিনিধির নাম ও পাসওয়ার্ড লিখুন!');
                 return;
             }
-            if (!newPass) {
-                showToast('নতুন পাসওয়ার্ড লিখুন!');
-                return;
+            if (!Array.isArray(portalSettings.subAdmins)) portalSettings.subAdmins = [];
+
+            if (editIdx >= 0 && portalSettings.subAdmins[editIdx]) {
+                const prevActive = portalSettings.subAdmins[editIdx].active !== false;
+                portalSettings.subAdmins[editIdx] = { name, role, pass, active: prevActive };
+                showToast('প্রতিনিধির তথ্য আপডেট হয়েছে! নিচে "সেটিংস সেভ করুন" চাপুন।');
+            } else {
+                portalSettings.subAdmins.push({ name, role, pass, active: true });
+                showToast('তালিকায় যুক্ত হয়েছে! নিচে "সেটিংস সেভ করুন" বাটনে চাপুন।');
             }
-            portalSettings.adminPass = newPass;
-            localStorage.setItem('jonoprobaho24_settings', JSON.stringify(portalSettings));
-            saveAuthSession({ role: 'super', pass: newPass, name: 'মাস্টার অ্যাডমিন' });
-            if (db && fbOps) {
-                try { await fbOps.setDoc(fbOps.doc(db, 'jp24_settings', 'portal_config'), { adminPass: newPass }, { merge: true }); } catch (e) {}
-            }
-            document.getElementById('forgot-pass-box').classList.add('hidden');
-            document.getElementById('settings-password-wrapper').classList.add('hidden');
-            const recPinWrap = document.getElementById('recovery-pin-settings-wrap');
-            if (recPinWrap) recPinWrap.classList.remove('hidden');
-            showToast('মাস্টার অ্যাডমিন পাসওয়ার্ড সফলভাবে রিসেট হয়েছে!');
+
+            cancelEditSubAdmin();
+            renderStaffList();
         };
 
         window.editSubAdmin = function(idx) {
@@ -2617,9 +3127,23 @@
             if (newPass) {
                 portalSettings.adminPass = newPass;
             }
-            const newPin = document.getElementById('settings-recovery-pin')?.value.trim();
-            if (newPin) {
-                portalSettings.recoveryPin = newPin;
+
+            portalSettings.slogan = document.getElementById('settings-slogan').value.trim() || portalSettings.slogan;
+            portalSettings.editor = document.getElementById('settings-editor').value.trim() || portalSettings.editor;
+            portalSettings.address = document.getElementById('settings-address').value.trim() || portalSettings.address;
+            portalSettings.email = document.getElementById('settings-email').value.trim() || portalSettings.email;
+
+            const pollQ = document.getElementById('settings-poll-question')?.value.trim();
+            if (pollQ) portalSettings.pollQuestion = pollQ;
+
+            portalSettings.eventActive = document.getElementById('settings-event-active').checked;
+            portalSettings.eventTitle = document.getElementById('settings-event-title').value.trim() || portalSettings.eventTitle;
+            portalSettings.eventSub = document.getElementById('settings-event-sub').value.trim() || portalSettings.eventSub;
+
+            if (selectedLogoDataUrl === 'DEFAULT') {
+                portalSettings.customLogo = '';
+            } else if (selectedLogoDataUrl) {
+                portalSettings.customLogo = selectedLogoDataUrl;
             }
 
             localStorage.setItem('jonoprobaho24_settings', JSON.stringify(portalSettings));
@@ -2764,6 +3288,7 @@
         let activeCardNews = null;
         let activeCardImage = null;
         let activeCardAdImage = null;
+        let activeCardInsetImage = null;
         let selectedPhotoCardDesign = 1;
 
         function extractYouTubeId(url) {
@@ -2771,6 +3296,57 @@
             const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
             return m ? m[1] : '';
         }
+
+        function syncDesignSelectorUI(designNum) {
+            const sel = document.getElementById('pc-design-select');
+            if (sel) sel.value = String(designNum);
+            document.querySelectorAll('.pc-design-pill').forEach(pill => {
+                const d = pill.getAttribute('data-design');
+                const isNewspaper = ['12', '14', '15', '16', '17', '18'].includes(d);
+                if (d === String(designNum)) {
+                    pill.className = 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-red-600 text-white shadow-xs';
+                } else if (isNewspaper) {
+                    pill.className = 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400 hover:bg-amber-200';
+                } else {
+                    pill.className = 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+                }
+            });
+        }
+
+        window.selectPhotoCardDesign = function(designNum) {
+            const parsed = Number(designNum) || 1;
+            selectedPhotoCardDesign = Math.min(18, Math.max(1, parsed));
+            syncDesignSelectorUI(selectedPhotoCardDesign);
+            redrawActivePhotoCard();
+        };
+
+        window.handlePhotoCardInsetUpload = async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageToDataUrl(file, 450, 0.88);
+                const img = new Image();
+                img.onload = function() {
+                    activeCardInsetImage = img;
+                    const clearBtn = document.getElementById('pc-inset-clear-btn');
+                    if (clearBtn) clearBtn.classList.remove('hidden');
+                    redrawActivePhotoCard();
+                    showToast('২য় গোল ইনসেট ছবি যুক্ত হয়েছে!');
+                };
+                img.src = compressed;
+            } catch (e) {
+                showToast('ইনসেট ছবি লোড করা যায়নি!');
+            }
+        };
+
+        window.clearPhotoCardInset = function() {
+            activeCardInsetImage = null;
+            const fileInput = document.getElementById('pc-inset-photo-file');
+            if (fileInput) fileInput.value = '';
+            const clearBtn = document.getElementById('pc-inset-clear-btn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            redrawActivePhotoCard();
+        };
 
         function loadSavedPhotoCardAd() {
             try {
@@ -2825,25 +3401,6 @@
             showToast('ফটো কার্ড থেকে বিজ্ঞাপন ব্যানার সরানো হয়েছে।');
         };
 
-        function syncDesignSelectorUI(designNum) {
-            const sel = document.getElementById('pc-design-select');
-            if (sel) sel.value = String(designNum);
-            document.querySelectorAll('.pc-design-pill').forEach(pill => {
-                if (pill.getAttribute('data-design') === String(designNum)) {
-                    pill.className = 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-red-600 text-white';
-                } else {
-                    pill.className = 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
-                }
-            });
-        }
-
-        window.selectPhotoCardDesign = function(designNum) {
-            const parsed = Number(designNum) || 1;
-            selectedPhotoCardDesign = Math.min(11, Math.max(1, parsed));
-            syncDesignSelectorUI(selectedPhotoCardDesign);
-            redrawActivePhotoCard();
-        };
-
         window.generatePhotoCard = function(id) {
             const news = allNews.find(n => n.id === id);
             if (!news) return;
@@ -2855,11 +3412,15 @@
             activeCardImage = null;
 
             const defaultDate = new Date(news.timestamp || Date.now()).toLocaleDateString('bn-BD', {
-                day: 'numeric', month: 'long', year: 'numeric'
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
             });
 
             document.getElementById('pc-edit-date').value = defaultDate;
             document.getElementById('pc-edit-title').value = news.title || '';
+            const capEl = document.getElementById('pc-edit-caption');
+            const excEl = document.getElementById('pc-edit-excerpt');
+            if (capEl) capEl.value = `${news.category || 'জাতীয়'} বিষয়ক বিশেষ প্রতিবেদন`;
+            if (excEl) excEl.value = (news.content || '').replace(/\s+/g, ' ').trim();
             if (document.getElementById('pc-img-zoom')) document.getElementById('pc-img-zoom').value = 100;
             if (document.getElementById('pc-img-pan-y')) document.getElementById('pc-img-pan-y').value = 0;
 
@@ -2880,21 +3441,27 @@
             redrawActivePhotoCard();
         };
 
+        function isNewspaperPageDesign(d) {
+            return [12, 14, 15, 16, 17, 18].includes(Number(d));
+        }
+
         window.redrawActivePhotoCard = function() {
             if (!activeCardNews) return;
             const canvas = document.getElementById('photocard-canvas');
             const ctx = canvas.getContext('2d');
             const hasAdBanner = Boolean(activeCardAdImage);
+            const isNewspaper = isNewspaperPageDesign(selectedPhotoCardDesign);
+            const baseH = isNewspaper ? 1540 : 1080;
             const stripH = 135;
 
             canvas.width = 1080;
-            canvas.height = hasAdBanner ? (1080 + stripH) : 1080;
+            canvas.height = hasAdBanner ? (baseH + stripH) : baseH;
 
             const dimLabel = document.getElementById('pc-dimension-label');
             if (dimLabel) {
-                dimLabel.innerText = hasAdBanner
-                    ? '১০৮০×১২১৫ পিক্সেল (নিচে পূর্ণ প্রস্থের স্লিম বিজ্ঞাপন ব্যানার যুক্ত)'
-                    : '১০৮০×১০৮০ পিক্সেল (ফেসবুক ও ইনস্টাগ্রামের জন্য উপযুক্ত)';
+                dimLabel.innerText = isNewspaper
+                    ? (hasAdBanner ? '১০৮০×১৬৭৫ পিক্সেল (পত্রিকা পাতা + বিজ্ঞাপন ব্যানার)' : '১০৮০×১৫৪০ পিক্সেল (খাঁটি দৈনিক পত্রিকার পাতা)')
+                    : (hasAdBanner ? '১০৮০×১২১৫ পিক্সেল (নিচে পূর্ণ প্রস্থের বিজ্ঞাপন ব্যানার)' : '১০৮০×১০৮০ পিক্সেল (ফেসবুক ও ইনস্টাগ্রামের জন্য উপযুক্ত)');
             }
 
             const zoomPct = Number(document.getElementById('pc-img-zoom')?.value || 100);
@@ -2908,6 +3475,10 @@
                 dateStr: document.getElementById('pc-edit-date').value.trim(),
                 sponsorStr: (document.getElementById('pc-edit-sponsor')?.value || '').trim(),
                 title: document.getElementById('pc-edit-title').value.trim() || activeCardNews.title,
+                captionStr: (document.getElementById('pc-edit-caption')?.value || '').trim(),
+                excerptStr: (document.getElementById('pc-edit-excerpt')?.value || activeCardNews.content || '').trim(),
+                reporterStr: activeCardNews.reporter || 'নিজস্ব প্রতিবেদক',
+                markerHighlight: Boolean(document.getElementById('pc-marker-highlight')?.checked),
                 category: activeCardNews.category || 'জাতীয়',
                 design: selectedPhotoCardDesign,
                 imgZoom: zoomPct / 100,
@@ -2915,10 +3486,43 @@
             };
 
             drawCardContent(ctx, cardData, activeCardImage);
+            if (activeCardInsetImage && !isNewspaper) {
+                drawInsetCirclePhoto(ctx, activeCardInsetImage, 1080, 1080);
+            }
             if (hasAdBanner) {
-                drawBottomAdBannerStrip(ctx, 1080, 1080, stripH, activeCardAdImage);
+                drawBottomAdBannerStrip(ctx, 1080, baseH, stripH, activeCardAdImage);
             }
         };
+
+        function drawInsetCirclePhoto(ctx, insetImg, W, H) {
+            ctx.save();
+            const r = 92;
+            const cx = W - 135;
+            const cy = 530;
+            ctx.shadowColor = 'rgba(0,0,0,0.45)';
+            ctx.shadowBlur = 16;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.clip();
+            const sc = Math.max((r * 2) / insetImg.width, (r * 2) / insetImg.height);
+            const dw = insetImg.width * sc;
+            const dh = insetImg.height * sc;
+            ctx.drawImage(insetImg, cx - dw / 2, cy - dh / 2, dw, dh);
+            ctx.restore();
+
+            ctx.save();
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(W - 135, 530, 94, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
 
         function drawBottomAdBannerStrip(ctx, W, startY, stripH, adImg) {
             ctx.save();
@@ -2937,7 +3541,6 @@
             ctx.beginPath();
             ctx.roundRect(padX, startY + padY, boxW, boxH, 10);
             ctx.clip();
-            // Fill the entire slim banner slot edge-to-edge with no side gaps
             ctx.drawImage(adImg, padX, startY + padY, boxW, boxH);
             ctx.restore();
 
@@ -3018,7 +3621,7 @@
             ctx.restore();
         }
 
-        function drawBangladeshMapWatermark(ctx, cx, cy, scale) {
+        function drawBangladeshMapWatermark(ctx, cx, cy, scale, color = 'rgba(30, 58, 138, 0.04)') {
             const pts = [
                 [-45, -145], [-20, -135], [-5, -110], [25, -105], [55, -115], [85, -95],
                 [95, -65], [70, -35], [65, 5], [85, 35], [95, 85], [80, 125],
@@ -3035,12 +3638,325 @@
                 else ctx.lineTo(p[0], p[1]);
             });
             ctx.closePath();
-            ctx.fillStyle = 'rgba(30, 58, 138, 0.04)';
+            ctx.fillStyle = color;
             ctx.fill();
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = 'rgba(220, 38, 38, 0.05)';
-            ctx.stroke();
             ctx.restore();
+        }
+
+        function drawNewsprintPaperTexture(ctx, W, H, baseColor = '#f7f4ec') {
+            ctx.fillStyle = baseColor;
+            ctx.fillRect(0, 0, W, H);
+            ctx.save();
+            ctx.fillStyle = 'rgba(120, 113, 108, 0.045)';
+            for (let y = 0; y < H; y += 6) {
+                for (let x = (y % 12 === 0 ? 0 : 3); x < W; x += 6) {
+                    ctx.fillRect(x, y, 2, 2);
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawNewspaperThreeColumns(ctx, startX, startY, totalW, maxH, reporterStr, excerptStr, dividerColor = '#b91c1c', dropCapColor = '#b91c1c') {
+            const colGap = 24;
+            const colW = (totalW - colGap * 2) / 3;
+            const fontSize = 23;
+            const lineH = 33;
+            const repLine = `${reporterStr}:`;
+
+            ctx.font = `bold ${fontSize}px "Tiro Bangla", "Hind Siliguri", serif`;
+            const bodyWords = (excerptStr || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+
+            // Build paragraphs into lines per column
+            let colIdx = 0;
+            let cursorY = startY + 24;
+            const maxY = startY + maxH;
+
+            // Column 1 Header: Bold Reporter Name with red underline
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'left';
+            ctx.fillText(repLine, startX, cursorY, colW);
+            ctx.fillStyle = dividerColor;
+            ctx.fillRect(startX, cursorY + 7, Math.min(colW, ctx.measureText(repLine).width), 2.5);
+            cursorY += 42;
+
+            ctx.font = `${fontSize}px "Tiro Bangla", "Hind Siliguri", serif`;
+            let line = '';
+            let isFirstBodyLine = true;
+
+            for (let i = 0; i < bodyWords.length; i++) {
+                const w = bodyWords[i];
+                const availW = (colIdx === 0 && isFirstBodyLine) ? (colW - 44) : colW;
+                const test = line ? `${line} ${w}` : w;
+
+                if (ctx.measureText(test).width > availW) {
+                    const colX = startX + colIdx * (colW + colGap);
+                    if (colIdx === 0 && isFirstBodyLine && line.length > 0) {
+                        const firstChar = line.charAt(0);
+                        const restOfFirstLine = line.slice(1);
+                        ctx.save();
+                        ctx.fillStyle = dropCapColor;
+                        ctx.font = `bold 52px "Tiro Bangla", serif`;
+                        ctx.fillText(firstChar, colX, cursorY + 18);
+                        ctx.restore();
+
+                        ctx.fillStyle = '#1c1917';
+                        ctx.font = `${fontSize}px "Tiro Bangla", "Hind Siliguri", serif`;
+                        ctx.fillText(restOfFirstLine, colX + 42, cursorY);
+                        isFirstBodyLine = false;
+                    } else {
+                        ctx.fillStyle = '#1c1917';
+                        ctx.fillText(line, colX, cursorY);
+                    }
+                    cursorY += lineH;
+                    line = w;
+
+                    if (cursorY > maxY) {
+                        colIdx++;
+                        if (colIdx >= 3) break;
+                        cursorY = startY + 24;
+                    }
+                } else {
+                    line = test;
+                }
+            }
+
+            if (colIdx < 3 && line && cursorY <= maxY) {
+                const colX = startX + colIdx * (colW + colGap);
+                ctx.fillStyle = '#1c1917';
+                ctx.fillText(line, colX, cursorY);
+            }
+
+            // Vertical Column Divider Rules
+            ctx.strokeStyle = dividerColor;
+            ctx.lineWidth = 1.5;
+            for (let c = 1; c <= 2; c++) {
+                const vx = startX + c * colW + (c - 0.5) * colGap;
+                ctx.beginPath();
+                ctx.moveTo(vx, startY + 4);
+                ctx.lineTo(vx, maxY);
+                ctx.stroke();
+            }
+        }
+
+        function drawAuthenticNewspaperPage(ctx, data, img) {
+            const W = 1080;
+            const H = 1540;
+            const d = Number(data.design);
+            const z = data.imgZoom || 1;
+            const py = data.imgPanY || 0;
+            const dateText = data.dateStr || new Date().toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            const titleText = data.title || '';
+            const subHeadline = data.captionStr || `${data.category} বিষয়ক বিশেষ প্রতিবেদন`;
+            const excerptText = data.excerptStr || '';
+            const reporterText = data.reporterStr || 'নিজস্ব প্রতিবেদক, বাকেরগঞ্জ';
+
+            // 1. Newsprint Texture Background
+            const paperTone = d === 14 ? '#faf8f3' : (d === 17 ? '#f4f6fa' : '#f7f3e8');
+            drawNewsprintPaperTexture(ctx, W, H, paperTone);
+
+            // Outer Print Margin Frame
+            ctx.strokeStyle = '#1c1917';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(26, 24, W - 52, H - 52);
+
+            // Theme Colors per Newspaper Edition (12, 14, 15, 16, 17, 18)
+            let primaryColor = '#b91c1c';
+            let secondaryColor = '#065f46';
+            let editionTag = 'বরিশাল সংস্করণ';
+            let issueTag = 'বর্ষ: ১১ | সংখ্যা: ৩৪৫ | পৃষ্ঠা: ০১';
+
+            if (d === 14) { // Prothom Alo Classic Editorial Style
+                primaryColor = '#0f172a';
+                secondaryColor = '#dc2626';
+                editionTag = 'জাতীয় সংস্করণ';
+            } else if (d === 15) { // Janakantha Red-Black Bold Style
+                primaryColor = '#b91c1c';
+                secondaryColor = '#111827';
+                editionTag = 'প্রথম পাতা • বরিশাল';
+            } else if (d === 16) { // Bangladesh Pratidin Mega Headline Style
+                primaryColor = '#dc2626';
+                secondaryColor = '#991b1b';
+                editionTag = 'বিশেষ সংখ্যা • সারা দেশ';
+            } else if (d === 17) { // Kaler Kantho Royal Navy-Gold Style
+                primaryColor = '#1e3a8a';
+                secondaryColor = '#b91c1c';
+                editionTag = 'রাজকীয় সংস্করণ';
+            } else if (d === 18) { // Jugantor Front-Page Ribbon Style
+                primaryColor = '#991b1b';
+                secondaryColor = '#0f172a';
+                editionTag = 'প্রথম পাতা • বিশেষ প্রতিবেদন';
+            }
+
+            // Masthead Header Section (Y: 36 to 245)
+            if (d === 15 || d === 18) {
+                // Full-width Top Print Banner Ribbon
+                ctx.fillStyle = primaryColor;
+                ctx.fillRect(38, 36, W - 76, 150);
+                ctx.fillStyle = '#fde047';
+                ctx.font = 'bold 20px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('দৈনিক', 64, 72);
+
+                ctx.font = '88px "Galada", "Tiro Bangla", serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.fillText('জনপ্রবাহ', W / 2 - 42, 148);
+
+                drawBangladeshMapWatermark(ctx, W / 2 + 128, 112, 0.32, 'rgba(254, 240, 138, 0.35)');
+                ctx.fillStyle = '#fde047';
+                ctx.font = '900 76px "Hind Siliguri", sans-serif';
+                ctx.fillText('২৪', W / 2 + 195, 146);
+            } else {
+                // Classic White/Newsprint Masthead with Red/Green/Navy Split
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 22px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('দৈনিক', 56, 72);
+
+                ctx.font = '92px "Galada", "Tiro Bangla", serif';
+                ctx.fillStyle = primaryColor;
+                ctx.textAlign = 'right';
+                ctx.fillText('জনপ্রবাহ', W / 2 + 65, 152);
+
+                // Red Box with White Bangladesh Map in Center
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.roundRect(W / 2 + 78, 76, 68, 82, 8);
+                ctx.fill();
+                drawBangladeshMapWatermark(ctx, W / 2 + 112, 117, 0.25, '#ffffff');
+
+                ctx.fillStyle = secondaryColor;
+                ctx.font = '900 84px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('২৪', W / 2 + 158, 152);
+
+                if (d === 14) {
+                    // Rising Sun Icon for Prothom Alo style
+                    ctx.save();
+                    ctx.fillStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.arc(W - 110, 115, 34, Math.PI, 0);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // Slogan & Domain Line
+            ctx.fillStyle = secondaryColor;
+            ctx.fillRect(46, 202, 260, 3);
+            ctx.fillRect(W - 306, 202, 260, 3);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 21px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(portalSettings.slogan || 'সত্যের পথে জনতার পাশে', W / 2, 209);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 17px sans-serif';
+            ctx.fillText('www.jonoprobaho24.com', W / 2, 234);
+
+            // Date & Edition Double Rule Bar
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(38, 246, W - 76, 3);
+            ctx.fillRect(38, 286, W - 76, 2);
+
+            ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
+            ctx.fillStyle = '#111827';
+            ctx.textAlign = 'left';
+            ctx.fillText(dateText, 48, 273);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = primaryColor;
+            ctx.fillText(editionTag, W / 2, 273);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#111827';
+            ctx.fillText(issueTag, W - 48, 273);
+
+            // Main Newspaper Headline (2-line bold print serif)
+            const headEndY = drawTwoToneHeadline(ctx, titleText, W / 2, 298, W - 96, 175, primaryColor, d === 14 ? '#0f172a' : primaryColor);
+
+            // Highlighter Marker Stroke behind first line if enabled
+            if (data.markerHighlight) {
+                ctx.save();
+                ctx.fillStyle = 'rgba(253, 224, 71, 0.28)';
+                ctx.fillRect(72, 315, W - 144, 52);
+                ctx.restore();
+            }
+
+            // Sub-headline Capsule Bar (Dark Green / Crimson / Navy)
+            const pillY = Math.max(468, headEndY + 8);
+            ctx.fillStyle = secondaryColor;
+            ctx.beginPath();
+            ctx.roundRect(44, pillY, W - 88, 46, 23);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px "Tiro Bangla", "Hind Siliguri", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(subHeadline.slice(0, 68), W / 2, pillY + 31);
+
+            // Main Newspaper Photo Frame + Caption Strip
+            const photoY = pillY + 60;
+            const photoH = 445;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(44, photoY, W - 88, photoH);
+            ctx.clip();
+            drawFittedImageInBox(ctx, img, 44, photoY, W - 88, photoH, z, py);
+            ctx.restore();
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(44, photoY, W - 88, photoH);
+
+            if (activeCardInsetImage) {
+                ctx.save();
+                const ir = 68;
+                const icx = W - 132;
+                const icy = photoY + photoH - 86;
+                ctx.beginPath();
+                ctx.arc(icx, icy, ir + 4, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(icx, icy, ir, 0, Math.PI * 2);
+                ctx.clip();
+                const sc = Math.max((ir * 2) / activeCardInsetImage.width, (ir * 2) / activeCardInsetImage.height);
+                ctx.drawImage(activeCardInsetImage, icx - (activeCardInsetImage.width * sc) / 2, icy - (activeCardInsetImage.height * sc) / 2, activeCardInsetImage.width * sc, activeCardInsetImage.height * sc);
+                ctx.restore();
+            }
+
+            // Official Photo Credit Strip
+            const capBarY = photoY + photoH;
+            ctx.fillStyle = '#e7e5e4';
+            ctx.fillRect(44, capBarY, W - 88, 30);
+            ctx.fillStyle = '#1c1917';
+            ctx.font = 'bold 16px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`▲ ${subHeadline.slice(0, 56)}`, 56, capBarY + 21);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = primaryColor;
+            ctx.fillText('ছবি: জনপ্রবাহ২৪', W - 56, capBarY + 21);
+
+            // 3-Column Printed Newspaper Body Text
+            const colStartY = capBarY + 42;
+            const colAvailH = (H - 76) - colStartY;
+            drawNewspaperThreeColumns(ctx, 44, colStartY, W - 88, colAvailH, reporterText, excerptText, primaryColor, primaryColor);
+
+            // Bottom Newspaper Print Footer
+            const footY = H - 62;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(38, footY, W - 76, 26);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 15px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`সম্পাদক ও প্রকাশক: ${portalSettings.editor || 'মোহাম্মদ জাহিদুল ইসলাম'}`, 52, footY + 18);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#fde047';
+            ctx.fillText('fb & yt: /jonoprobaho24  |  jonoprobaho24.com', W - 52, footY + 18);
+
+            drawCardSponsorBadge(ctx, W, data.sponsorStr);
         }
 
         function drawFooterBar(ctx, W, H, styleMode) {
@@ -3087,8 +4003,63 @@
             const dateText = data.dateStr || new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
             const titleText = data.title || '';
 
+            if (isNewspaperPageDesign(design)) {
+                drawAuthenticNewspaperPage(ctx, data, img);
+                return;
+            }
+
+            if (design === 13) {
+                // Design 13: Quotation / Statement Card
+                const qGrad = ctx.createLinearGradient(0, 0, W, H);
+                qGrad.addColorStop(0, '#0f172a');
+                qGrad.addColorStop(1, '#1e293b');
+                ctx.fillStyle = qGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                drawMastheadBadge(ctx, W / 2, 92, true);
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(dateText, W / 2, 128);
+
+                // Large Quote Mark
+                ctx.fillStyle = 'rgba(220, 38, 38, 0.35)';
+                ctx.font = '900 180px serif';
+                ctx.fillText('“', 120, 300);
+
+                // Speaker Circle Image
+                const spX = W / 2;
+                const spY = 275;
+                const spR = 115;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(spX, spY, spR, 0, Math.PI * 2);
+                ctx.clip();
+                drawFittedImageInBox(ctx, img, spX - spR, spY - spR, spR * 2, spR * 2, z, py);
+                ctx.restore();
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.arc(spX, spY, spR + 3, 0, Math.PI * 2);
+                ctx.stroke();
+
+                drawTwoToneHeadline(ctx, `“${titleText}”`, W / 2, 430, W - 140, 420, '#fbbf24', '#ffffff');
+
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.roundRect(W / 2 - 190, 880, 380, 42, 21);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 21px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(data.reporterStr || 'জনপ্রবাহ২৪ প্রতিবেদন', W / 2, 908);
+
+                drawFooterBar(ctx, W, H, 'glass-dark');
+                drawCardSponsorBadge(ctx, W, data.sponsorStr);
+                return;
+            }
+
             if (design === 1) {
-                // Design 1: Original Classic Jonoprobaho24 Card (Preserved Exactly as Requested)
                 const bgGrad = ctx.createLinearGradient(0, 0, W, H);
                 bgGrad.addColorStop(0, '#ffffff');
                 bgGrad.addColorStop(0.6, '#f8fafc');
@@ -3264,14 +4235,10 @@
             }
 
             if (design === 2) {
-                // Design 2: Smoky Blur Rising (Top crisp main photo, bottom blurred/misty rising dark-glass text area)
                 ctx.fillStyle = '#090d16';
                 ctx.fillRect(0, 0, W, H);
-
-                // Top crisp main photo (0 to 690)
                 drawFittedImageInBox(ctx, img, 0, 0, W, 690, z, py);
 
-                // Top subtle vignette for brand & date legibility
                 const topVignette = ctx.createLinearGradient(0, 0, 0, 155);
                 topVignette.addColorStop(0, 'rgba(9, 13, 22, 0.85)');
                 topVignette.addColorStop(1, 'rgba(9, 13, 22, 0)');
@@ -3288,19 +4255,15 @@
                 ctx.textAlign = 'center';
                 ctx.fillText(dateText, W - 170, 62);
 
-                // Smooth seamless blurred/misty blend rising from bottom over the lower photo edge
                 ctx.save();
                 ctx.beginPath();
                 ctx.rect(0, 490, W, H - 490);
                 ctx.clip();
-
                 if (img) {
                     ctx.filter = 'blur(34px) brightness(0.32) saturate(1.35)';
                     ctx.drawImage(img, -50, 220, W + 100, 900);
                     ctx.filter = 'none';
                 }
-
-                // Multi-stop smooth smoky mist gradient so transition looks silky and blurred
                 const mistGrad = ctx.createLinearGradient(0, 490, 0, H);
                 mistGrad.addColorStop(0, 'rgba(9, 13, 22, 0)');
                 mistGrad.addColorStop(0.22, 'rgba(9, 13, 22, 0.72)');
@@ -3310,7 +4273,6 @@
                 ctx.fillRect(0, 490, W, H - 490);
                 ctx.restore();
 
-                // Sleek accent line & category badge floating in the misty zone
                 ctx.fillStyle = '#ef4444';
                 ctx.beginPath();
                 ctx.roundRect(74, 596, 154, 34, 17);
@@ -3323,7 +4285,6 @@
                 ctx.fillStyle = 'rgba(255,255,255,0.22)';
                 ctx.fillRect(244, 612, W - 318, 2);
 
-                // Crisp luminous headline floating over the blurred dark mist
                 ctx.save();
                 ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
                 ctx.shadowBlur = 14;
@@ -3336,28 +4297,68 @@
             }
 
             if (design === 3) {
-                // Design 3: Cinematic Poster Vignette
+                // Design 3: Cinematic Poster Vignette with Corner Branding Box
                 ctx.fillStyle = '#0c0a09';
                 ctx.fillRect(0, 0, W, H);
 
-                drawFittedImageInBox(ctx, img, 36, 36, W - 72, 680);
+                drawFittedImageInBox(ctx, img, 36, 36, W - 72, 680, z, py);
+
+                const topShade = ctx.createLinearGradient(0, 36, 0, 190);
+                topShade.addColorStop(0, 'rgba(9, 13, 22, 0.88)');
+                topShade.addColorStop(1, 'rgba(9, 13, 22, 0)');
+                ctx.fillStyle = topShade;
+                ctx.fillRect(36, 36, W - 72, 154);
 
                 const cinGrad = ctx.createLinearGradient(0, 470, 0, H - 36);
                 cinGrad.addColorStop(0, 'rgba(12, 10, 9, 0)');
-                cinGrad.addColorStop(0.35, 'rgba(12, 10, 9, 0.88)');
+                cinGrad.addColorStop(0.35, 'rgba(12, 10, 9, 0.90)');
                 cinGrad.addColorStop(1, 'rgba(12, 10, 9, 1)');
                 ctx.fillStyle = cinGrad;
                 ctx.fillRect(36, 470, W - 72, H - 506);
 
-                ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+                ctx.lineWidth = 2.5;
                 ctx.strokeRect(36, 36, W - 72, H - 72);
 
-                drawMastheadBadge(ctx, W / 2, 106, true);
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
+                // Top-Left Corner Brand Badge Box
+                ctx.save();
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.roundRect(54, 54, 345, 92, 18);
+                ctx.fill();
+                ctx.stroke();
+                drawMastheadBadge(ctx, 226, 110, true);
+                ctx.fillStyle = '#fde047';
+                ctx.font = 'bold 14px "Hind Siliguri", sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText(`${data.category}  |  ${dateText}`, W / 2, 140);
+                ctx.fillText(portalSettings.slogan || 'সত্যের পথে জনতার পাশে', 226, 136);
+                ctx.restore();
+
+                // Top-Right Corner Category & Date Badge Box
+                ctx.save();
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(W - 355, 54, 301, 92, 18);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.roundRect(W - 265, 65, 120, 28, 14);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(data.category, W - 205, 84);
+
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 18px "Hind Siliguri", sans-serif';
+                ctx.fillText(dateText, W - 205, 125);
+                ctx.restore();
 
                 drawTwoToneHeadline(ctx, titleText, W / 2, 625, W - 150, 335, '#f59e0b', '#fafaf9');
                 drawFooterBar(ctx, W, H, 'glass-dark');
@@ -3366,10 +4367,8 @@
             }
 
             if (design === 4) {
-                // Design 4: Art-Paper Editorial
                 ctx.fillStyle = '#f7f3eb';
                 ctx.fillRect(0, 0, W, H);
-
                 ctx.strokeStyle = '#1c1917';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(40, 40, W - 80, H - 80);
@@ -3384,7 +4383,7 @@
                 ctx.shadowColor = 'rgba(28, 25, 23, 0.18)';
                 ctx.shadowBlur = 22;
                 ctx.shadowOffsetY = 10;
-                drawFittedImageInBox(ctx, img, 68, 136, W - 136, 480);
+                drawFittedImageInBox(ctx, img, 68, 136, W - 136, 480, z, py);
                 ctx.restore();
 
                 drawTwoToneHeadline(ctx, titleText, W / 2, 642, W - 140, 315, '#dc2626', '#1c1917');
@@ -3394,7 +4393,6 @@
             }
 
             if (design === 5) {
-                // Design 5: Frosted Glass Floating Card
                 ctx.fillStyle = '#0f172a';
                 ctx.fillRect(0, 0, W, H);
                 if (img) {
@@ -3403,8 +4401,6 @@
                     ctx.drawImage(img, -40, -40, W + 80, H + 80);
                     ctx.restore();
                 }
-
-                // Translucent frosted glass panel
                 ctx.save();
                 ctx.fillStyle = 'rgba(15, 23, 42, 0.56)';
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
@@ -3425,7 +4421,7 @@
                 ctx.beginPath();
                 ctx.roundRect(76, 144, W - 152, 445, 22);
                 ctx.clip();
-                drawFittedImageInBox(ctx, img, 76, 144, W - 152, 445);
+                drawFittedImageInBox(ctx, img, 76, 144, W - 152, 445, z, py);
                 ctx.restore();
 
                 drawTwoToneHeadline(ctx, titleText, W / 2, 612, W - 156, 305, '#38bdf8', '#ffffff');
@@ -3435,7 +4431,6 @@
             }
 
             if (design === 6) {
-                // Design 6: Midnight Gold Studio
                 const grad = ctx.createLinearGradient(0, 0, W, H);
                 grad.addColorStop(0, '#020617');
                 grad.addColorStop(1, '#172554');
@@ -3452,7 +4447,7 @@
                 ctx.beginPath();
                 ctx.roundRect(54, 114, W - 108, 495, 20);
                 ctx.clip();
-                drawFittedImageInBox(ctx, img, 54, 114, W - 108, 495);
+                drawFittedImageInBox(ctx, img, 54, 114, W - 108, 495, z, py);
                 ctx.restore();
 
                 ctx.strokeStyle = '#f59e0b';
@@ -3468,11 +4463,9 @@
             }
 
             if (design === 7) {
-                // Design 7: Diagonal Slash Modern
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, W, H);
-
-                drawFittedImageInBox(ctx, img, 0, 0, W, 640);
+                drawFittedImageInBox(ctx, img, 0, 0, W, 640, z, py);
 
                 ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
                 ctx.beginPath();
@@ -3505,10 +4498,8 @@
             }
 
             if (design === 8) {
-                // Design 8: Side Strip Digital Bulletin
                 ctx.fillStyle = '#f8fafc';
                 ctx.fillRect(0, 0, W, H);
-
                 ctx.fillStyle = '#0f172a';
                 ctx.fillRect(0, 0, 86, H);
                 ctx.fillStyle = '#dc2626';
@@ -3528,7 +4519,7 @@
                 ctx.beginPath();
                 ctx.roundRect(128, 120, W - 180, 495, 18);
                 ctx.clip();
-                drawFittedImageInBox(ctx, img, 128, 120, W - 180, 495);
+                drawFittedImageInBox(ctx, img, 128, 120, W - 180, 495, z, py);
                 ctx.restore();
 
                 drawTwoToneHeadline(ctx, titleText, 592, 638, W - 210, 320, '#dc2626', '#0f172a');
@@ -3538,10 +4529,8 @@
             }
 
             if (design === 9) {
-                // Design 9: Magazine Cover (Headline Above Photo)
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, W, H);
-
                 ctx.fillStyle = '#dc2626';
                 ctx.fillRect(0, 0, W, 14);
 
@@ -3557,7 +4546,7 @@
                 ctx.beginPath();
                 ctx.roundRect(54, 452, W - 108, 520, 22);
                 ctx.clip();
-                drawFittedImageInBox(ctx, img, 54, 452, W - 108, 520);
+                drawFittedImageInBox(ctx, img, 54, 452, W - 108, 520, z, py);
                 ctx.restore();
 
                 drawFooterBar(ctx, W, H, 'dark');
@@ -3566,7 +4555,6 @@
             }
 
             if (design === 10) {
-                // Design 10: Dual-Blur Pop-Out Card
                 ctx.fillStyle = '#111827';
                 ctx.fillRect(0, 0, W, H);
                 if (img) {
@@ -3575,14 +4563,12 @@
                     ctx.drawImage(img, -30, -30, W + 60, H + 60);
                     ctx.restore();
                 }
-
                 drawMastheadBadge(ctx, 245, 82, true);
                 ctx.fillStyle = '#fde047';
                 ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
                 ctx.textAlign = 'right';
                 ctx.fillText(dateText, W - 56, 76);
 
-                // Elevated white lower panel + overlapping shadow image
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
                 ctx.roundRect(44, 470, W - 88, H - 514, 28);
@@ -3595,7 +4581,7 @@
                 ctx.beginPath();
                 ctx.roundRect(74, 114, W - 148, 480, 22);
                 ctx.clip();
-                drawFittedImageInBox(ctx, img, 74, 114, W - 148, 480);
+                drawFittedImageInBox(ctx, img, 74, 114, W - 148, 480, z, py);
                 ctx.restore();
 
                 drawTwoToneHeadline(ctx, titleText, W / 2, 616, W - 145, 340, '#dc2626', '#0f172a');
@@ -3627,7 +4613,7 @@
             ctx.beginPath();
             ctx.roundRect(54, 114, W - 108, 490, 20);
             ctx.clip();
-            drawFittedImageInBox(ctx, img, 54, 114, W - 108, 490);
+            drawFittedImageInBox(ctx, img, 54, 114, W - 108, 490, z, py);
             ctx.restore();
 
             drawTwoToneHeadline(ctx, titleText, W / 2, 626, W - 130, 330, '#fde047', '#ffffff');
@@ -3643,7 +4629,6 @@
             const bx = (W - textW) / 2;
             const by = 964;
 
-            // High-contrast dark crimson pill with gold border & drop shadow for clear visibility
             ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
             ctx.shadowBlur = 10;
             ctx.shadowOffsetY = 3;
