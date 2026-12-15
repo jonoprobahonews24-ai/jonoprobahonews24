@@ -496,24 +496,18 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-bold text-gray-700 mb-0.5">মোবাইল নম্বর</label>
-                        <input type="text" id="pid-phone" value="01700-000000" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold">
+                        <label class="block text-sm font-bold text-gray-800 mb-1">বিভাগ / ক্যাটাগরি *</label>
+                        <select id="news-category" class="smart-input w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none text-sm font-semibold">
+                            <option value="জাতীয়">জাতীয়</option>
+                            <option value="রাজনীতি">রাজনীতি</option>
+                            <option value="সারাদেশ">সারাদেশ</option>
+                            <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+                            <option value="খেলাধুলা">খেলাধুলা</option>
+                            <option value="বিনোদন">বিনোদন</option>
+                            <option value="তথ্যপ্রযুক্তি">তথ্যপ্রযুক্তি</option>
+                            <option value="ধর্ম ও জীবন">ধর্ম ও জীবন</option>
+                        </select>
                     </div>
-                    <div>
-                        <label class="block font-bold text-gray-700 mb-0.5">মেয়াদ উত্তীর্ণ</label>
-                        <input type="text" id="pid-valid" value="৩১ ডিসেম্বর ২০২৭" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block font-bold text-gray-700 mb-0.5">অফিসিয়াল ইমেইল (আইডি কার্ডে দেখাবে)</label>
-                    <input type="email" id="pid-email" value="jonoprobahonews24@gmail.com" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-semibold text-gray-800">
-                </div>
-
-                <div>
-                    <label class="block font-bold text-gray-700 mb-0.5">সম্পাদকের নাম (অটো ‘J’ স্বাক্ষরসহ)</label>
-                    <input type="text" id="pid-editor-name" value="মোহাম্মদ জাহিদুল ইসলাম" oninput="renderPressIdCardCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white font-bold text-gray-900">
-                </div>
                     <div>
                         <label class="block text-sm font-bold text-gray-800 mb-1">প্রতিবেদকের নাম</label>
                         <input type="text" id="news-reporter" value="নিজস্ব প্রতিবেদক" placeholder="নিজস্ব প্রতিবেদক" 
