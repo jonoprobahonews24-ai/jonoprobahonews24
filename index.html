@@ -248,8 +248,8 @@
                 </div>
                 <div>
                     <h1 id="header-brand-text-wrap" class="font-masthead text-3xl sm:text-5xl text-white tracking-wide drop-shadow">জনপ্রবাহ<span class="text-red-500">২৪</span></h1>
-                    <img id="header-wordmark-logo-img" src="" alt="জনপ্রবাহ২৪" class="hidden h-16 sm:h-20 max-w-[300px] sm:max-w-[360px] object-contain rounded-lg drop-shadow-lg">
-                    <p id="header-portal-slogan" class="text-xs sm:text-sm text-sky-200 font-semibold">সত্যের পথে জনতার পাশে</p>
+                    <img id="header-wordmark-logo-img" src="" alt="জনপ্রবাহ২৪" class="hidden h-16 sm:h-20 max-w-[300px] sm:max-w-[360px] object-contain rounded-lg drop-shadow-lg mx-auto">
+                    <p id="header-portal-slogan" class="text-xs sm:text-sm text-sky-200 font-semibold text-center">সত্যের পথে জনতার পাশে</p>
                 </div>
             </a>
 
@@ -2963,21 +2963,34 @@
             ctx.stroke();
 
             // Portal Masthead Logo on ID Card
-            ctx.font = '62px "Galada", "Tiro Bangla", serif';
-            ctx.fillStyle = '#ffffff';
-            ctx.textAlign = 'center';
-            ctx.fillText('জনপ্রবাহ', W / 2 - 34, 82);
+            if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
+                const maxW = 340;
+                const maxH = 74;
+                const sc = Math.min(maxW / activeWordmarkLogoImg.width, maxH / activeWordmarkLogoImg.height);
+                const dw = activeWordmarkLogoImg.width * sc;
+                const dh = activeWordmarkLogoImg.height * sc;
+                ctx.save();
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+                ctx.shadowBlur = 10;
+                ctx.drawImage(activeWordmarkLogoImg, W / 2 - dw / 2, 24 + (maxH - dh) / 2, dw, dh);
+                ctx.restore();
+            } else {
+                ctx.font = '62px "Galada", "Tiro Bangla", serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.fillText('জনপ্রবাহ', W / 2 - 34, 82);
 
-            ctx.beginPath();
-            ctx.arc(W / 2 + 114, 62, 26, 0, Math.PI * 2);
-            ctx.fillStyle = '#dc2626';
-            ctx.fill();
-            ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#fde047';
-            ctx.stroke();
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '900 30px "Hind Siliguri", sans-serif';
-            ctx.fillText('২৪', W / 2 + 114, 72);
+                ctx.beginPath();
+                ctx.arc(W / 2 + 114, 62, 26, 0, Math.PI * 2);
+                ctx.fillStyle = '#dc2626';
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#fde047';
+                ctx.stroke();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 30px "Hind Siliguri", sans-serif';
+                ctx.fillText('২৪', W / 2 + 114, 72);
+            }
 
             ctx.fillStyle = '#fde047';
             ctx.font = 'bold 17px "Hind Siliguri", sans-serif';
@@ -3241,6 +3254,12 @@
                 return;
             }
 
+            const saveBtn = document.getElementById('save-settings-btn');
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin mr-1"></i> সেভ হচ্ছে...`;
+            }
+
             const newPass = document.getElementById('settings-new-pass').value.trim();
             if (newPass) {
                 portalSettings.adminPass = newPass;
@@ -3275,14 +3294,25 @@
             portalSettings.showRoundCard = Boolean(document.getElementById('settings-show-round-card')?.checked);
             portalSettings.showWordmarkCard = Boolean(document.getElementById('settings-show-wordmark-card')?.checked);
 
-            localStorage.setItem('jonoprobaho24_settings', JSON.stringify(portalSettings));
+            try {
+                localStorage.setItem('jonoprobaho24_settings', JSON.stringify(portalSettings));
+            } catch (storageErr) {
+                console.warn('localStorage limit reached:', storageErr);
+            }
+
             saveAuthSession({ role: 'super', pass: portalSettings.adminPass, name: 'মাস্টার অ্যাডমিন' });
             applySettingsToUI();
 
+            // ব্যাকগ্রাউন্ডে ক্লাউডে সেভ হবে, যাতে বাটন 'সেভ হচ্ছে...' অবস্থায় আটকে না থাকে
             if (db && fbOps) {
-                try {
-                    await fbOps.setDoc(fbOps.doc(db, 'jp24_settings', 'portal_config'), portalSettings, { merge: true });
-                } catch (err) {}
+                fbOps.setDoc(fbOps.doc(db, 'jp24_settings', 'portal_config'), portalSettings, { merge: true }).catch((err) => {
+                    console.warn('Cloud settings save warning:', err);
+                });
+            }
+
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = 'সেটিংস সেভ করুন';
             }
 
             closeSettingsModal();
@@ -4257,6 +4287,14 @@
             };
 
             drawCardContent(ctx, cardData, activeCardImage);
+            if (portalSettings.showRoundCard !== false && Number(selectedPhotoCardDesign) !== 3) {
+                if (isNewspaper) {
+                    drawOverlayRoundLogoBadge(ctx, 540, 248, 34);
+                } else {
+                    const midY = Number(selectedPhotoCardDesign) === 10 ? 150 : 620;
+                    drawOverlayRoundLogoBadge(ctx, 540, midY, 36);
+                }
+            }
             if (activeCardInsetImage && !isNewspaper) {
                 drawInsetCirclePhoto(ctx, activeCardInsetImage, 1080, 1080);
             }
@@ -4265,32 +4303,56 @@
             }
         };
 
-        function drawInsetCirclePhoto(ctx, insetImg, W, H) {
+        function drawOverlayRoundLogoBadge(ctx, cx, cy, r) {
             ctx.save();
-            const r = 92;
-            const cx = W - 135;
-            const cy = 530;
-            ctx.shadowColor = 'rgba(0,0,0,0.45)';
-            ctx.shadowBlur = 16;
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
+            ctx.shadowBlur = 12;
+            ctx.shadowOffsetY = 3;
             ctx.beginPath();
-            ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+            ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
+            ctx.restore();
 
+            ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
             ctx.clip();
-            const sc = Math.max((r * 2) / insetImg.width, (r * 2) / insetImg.height);
-            const dw = insetImg.width * sc;
-            const dh = insetImg.height * sc;
-            ctx.drawImage(insetImg, cx - dw / 2, cy - dh / 2, dw, dh);
+            if (activeRoundLogoImg) {
+                const sc = Math.max((r * 2) / activeRoundLogoImg.width, (r * 2) / activeRoundLogoImg.height);
+                const dw = activeRoundLogoImg.width * sc;
+                const dh = activeRoundLogoImg.height * sc;
+                ctx.drawImage(activeRoundLogoImg, cx - dw / 2, cy - dh / 2, dw, dh);
+            } else {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+                ctx.strokeStyle = '#111827';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(cx, cy, r - 3, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = '#111827';
+                ctx.font = 'bold 8px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('সত্যের পথে জনতার পাশে', cx, cy - 17);
+                ctx.fillStyle = '#dc2626';
+                ctx.fillRect(cx - 24, cy - 14, 48, 2);
+                ctx.fillStyle = '#111827';
+                ctx.font = '900 34px serif';
+                ctx.fillText('জ', cx, cy + 16);
+                ctx.font = 'bold 9px "Hind Siliguri", sans-serif';
+                ctx.fillText('জনপ্রবাহ', cx - 5, cy + 28);
+                ctx.fillStyle = '#dc2626';
+                ctx.fillText('24', cx + 18, cy + 28);
+            }
             ctx.restore();
 
             ctx.save();
             ctx.strokeStyle = '#dc2626';
-            ctx.lineWidth = 4;
+            ctx.lineWidth = 3.5;
             ctx.beginPath();
-            ctx.arc(W - 135, 530, 94, 0, Math.PI * 2);
+            ctx.arc(cx, cy, r + 2, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
         }
@@ -4363,6 +4425,18 @@
 
         function drawMastheadBadge(ctx, cx, cy, lightText) {
             ctx.save();
+            if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
+                const maxW = 300;
+                const maxH = 74;
+                const sc = Math.min(maxW / activeWordmarkLogoImg.width, maxH / activeWordmarkLogoImg.height);
+                const dw = activeWordmarkLogoImg.width * sc;
+                const dh = activeWordmarkLogoImg.height * sc;
+                ctx.shadowColor = lightText ? 'rgba(0,0,0,0.45)' : 'rgba(15,23,42,0.18)';
+                ctx.shadowBlur = 10;
+                ctx.drawImage(activeWordmarkLogoImg, cx - dw / 2, cy - dh / 2 - 18, dw, dh);
+                ctx.restore();
+                return;
+            }
             ctx.font = '72px "Galada", "Tiro Bangla", serif';
             const mainWord = 'জনপ্রবাহ';
             const mainW = ctx.measureText(mainWord).width;
@@ -4524,40 +4598,53 @@
                 ctx.textAlign = 'center';
                 ctx.fillText(portalSettings.slogan || 'সত্যের পথে জনতার পাশে', centerX - 38, 36);
 
-                ctx.font = '76px "Galada", "Tiro Bangla", serif';
-                const mainWord = 'জনপ্রবাহ';
-                const mainW = ctx.measureText(mainWord).width;
-                const numWord = '২৪';
-                ctx.font = '900 54px "Hind Siliguri", sans-serif';
-                const numW = ctx.measureText(numWord).width + 26;
-                const totalLogoW = mainW + numW + 14;
-                const startLogoX = centerX - totalLogoW / 2;
+                if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
+                    const maxW = 360;
+                    const maxH = 68;
+                    const sc = Math.min(maxW / activeWordmarkLogoImg.width, maxH / activeWordmarkLogoImg.height);
+                    const dw = activeWordmarkLogoImg.width * sc;
+                    const dh = activeWordmarkLogoImg.height * sc;
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+                    ctx.shadowBlur = 10;
+                    ctx.drawImage(activeWordmarkLogoImg, centerX - dw / 2, 42 + (maxH - dh) / 2, dw, dh);
+                    ctx.restore();
+                } else {
+                    ctx.font = '76px "Galada", "Tiro Bangla", serif';
+                    const mainWord = 'জনপ্রবাহ';
+                    const mainW = ctx.measureText(mainWord).width;
+                    const numWord = '২৪';
+                    ctx.font = '900 54px "Hind Siliguri", sans-serif';
+                    const numW = ctx.measureText(numWord).width + 26;
+                    const totalLogoW = mainW + numW + 14;
+                    const startLogoX = centerX - totalLogoW / 2;
 
-                ctx.save();
-                ctx.font = '76px "Galada", "Tiro Bangla", serif';
-                ctx.textAlign = 'left';
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
-                ctx.fillText(mainWord, startLogoX + 3, mastY + 3);
-                ctx.fillStyle = '#0f172a';
-                ctx.fillText(mainWord, startLogoX, mastY);
-                ctx.restore();
+                    ctx.save();
+                    ctx.font = '76px "Galada", "Tiro Bangla", serif';
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+                    ctx.fillText(mainWord, startLogoX + 3, mastY + 3);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillText(mainWord, startLogoX, mastY);
+                    ctx.restore();
 
-                const badgeX = startLogoX + mainW + 12;
-                const badgeY = mastY - 52;
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(badgeX + numW / 2, badgeY + 28, 34, 0, Math.PI * 2);
-                ctx.fillStyle = '#dc2626';
-                ctx.fill();
-                ctx.lineWidth = 3;
-                ctx.strokeStyle = '#ffffff';
-                ctx.stroke();
+                    const badgeX = startLogoX + mainW + 12;
+                    const badgeY = mastY - 52;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(badgeX + numW / 2, badgeY + 28, 34, 0, Math.PI * 2);
+                    ctx.fillStyle = '#dc2626';
+                    ctx.fill();
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.stroke();
 
-                ctx.fillStyle = '#ffffff';
-                ctx.font = '900 40px "Hind Siliguri", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(numWord, badgeX + numW / 2, badgeY + 42);
-                ctx.restore();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '900 40px "Hind Siliguri", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(numWord, badgeX + numW / 2, badgeY + 42);
+                    ctx.restore();
+                }
 
                 const ruleW = 440;
                 ctx.fillStyle = '#0f172a';
