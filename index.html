@@ -4289,10 +4289,10 @@
             drawCardContent(ctx, cardData, activeCardImage);
             if (portalSettings.showRoundCard !== false && Number(selectedPhotoCardDesign) !== 3) {
                 if (isNewspaper) {
-                    drawOverlayRoundLogoBadge(ctx, 540, 248, 34);
+                    drawOverlayRoundLogoBadge(ctx, 540, 248, 38);
                 } else {
-                    const midY = Number(selectedPhotoCardDesign) === 10 ? 150 : 620;
-                    drawOverlayRoundLogoBadge(ctx, 540, midY, 36);
+                    const midY = Number(selectedPhotoCardDesign) === 10 ? 150 : 667;
+                    drawOverlayRoundLogoBadge(ctx, 540, midY, 46);
                 }
             }
             if (activeCardInsetImage && !isNewspaper) {
@@ -4426,13 +4426,11 @@
         function drawMastheadBadge(ctx, cx, cy, lightText) {
             ctx.save();
             if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
-                const maxW = 300;
-                const maxH = 74;
+                const maxW = 460;
+                const maxH = 110;
                 const sc = Math.min(maxW / activeWordmarkLogoImg.width, maxH / activeWordmarkLogoImg.height);
                 const dw = activeWordmarkLogoImg.width * sc;
                 const dh = activeWordmarkLogoImg.height * sc;
-                ctx.shadowColor = lightText ? 'rgba(0,0,0,0.45)' : 'rgba(15,23,42,0.18)';
-                ctx.shadowBlur = 10;
                 ctx.drawImage(activeWordmarkLogoImg, cx - dw / 2, cy - dh / 2 - 18, dw, dh);
                 ctx.restore();
                 return;
@@ -4593,21 +4591,16 @@
                 const centerX = W / 2;
                 const mastY = 92;
 
-                ctx.font = '700 17px "Hind Siliguri", sans-serif';
-                ctx.fillStyle = '#334155';
-                ctx.textAlign = 'center';
-                ctx.fillText(portalSettings.slogan || 'সত্যের পথে জনতার পাশে', centerX - 38, 36);
-
                 if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
-                    const maxW = 360;
-                    const maxH = 68;
+                    const maxW = 540;
+                    const maxH = 106;
                     const sc = Math.min(maxW / activeWordmarkLogoImg.width, maxH / activeWordmarkLogoImg.height);
                     const dw = activeWordmarkLogoImg.width * sc;
                     const dh = activeWordmarkLogoImg.height * sc;
                     ctx.save();
                     ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
                     ctx.shadowBlur = 10;
-                    ctx.drawImage(activeWordmarkLogoImg, centerX - dw / 2, 42 + (maxH - dh) / 2, dw, dh);
+                    ctx.drawImage(activeWordmarkLogoImg, centerX - dw / 2, 10 + (maxH - dh) / 2, dw, dh);
                     ctx.restore();
                 } else {
                     ctx.font = '76px "Galada", "Tiro Bangla", serif';
@@ -4805,14 +4798,12 @@
                 if (portalSettings.showWordmarkCard !== false) {
                     if (activeWordmarkLogoImg) {
                         ctx.save();
-                        const maxWmH = 56;
-                        const maxWmW = 240;
+                        const maxWmH = 74;
+                        const maxWmW = 300;
                         const wScale = Math.min(maxWmW / activeWordmarkLogoImg.width, maxWmH / activeWordmarkLogoImg.height);
                         const wmW = activeWordmarkLogoImg.width * wScale;
                         const wmH = activeWordmarkLogoImg.height * wScale;
-                        ctx.shadowColor = 'rgba(0,0,0,0.45)';
-                        ctx.shadowBlur = 10;
-                        ctx.drawImage(activeWordmarkLogoImg, 28, 24, wmW, wmH);
+                        ctx.drawImage(activeWordmarkLogoImg, 28, 22, wmW, wmH);
                         ctx.restore();
                     } else {
                         ctx.save();
@@ -4968,16 +4959,20 @@
                 ctx.fillStyle = cinGrad;
                 ctx.fillRect(36, 470, W - 72, H - 506);
 
-                ctx.save();
-                ctx.fillStyle = 'rgba(12, 10, 9, 0.88)';
-                ctx.strokeStyle = '#f59e0b';
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
-                ctx.roundRect(54, 52, 340, 88, 18);
-                ctx.fill();
-                ctx.stroke();
-                drawMastheadBadge(ctx, 224, 108, true);
-                ctx.restore();
+                if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
+                    drawMastheadBadge(ctx, 210, 96, true);
+                } else {
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(12, 10, 9, 0.88)';
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.roundRect(54, 52, 340, 88, 18);
+                    ctx.fill();
+                    ctx.stroke();
+                    drawMastheadBadge(ctx, 224, 108, true);
+                    ctx.restore();
+                }
 
                 ctx.save();
                 ctx.fillStyle = 'rgba(12, 10, 9, 0.88)';
@@ -5168,14 +5163,18 @@
                 ctx.fillText('LIVE', 86, 73);
 
                 // Top-right TV Channel Logo Box
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-                ctx.strokeStyle = '#ef4444';
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.roundRect(W - 350, 36, 308, 84, 14);
-                ctx.fill();
-                ctx.stroke();
-                drawMastheadBadge(ctx, W - 196, 92, true);
+                if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
+                    drawMastheadBadge(ctx, 220, 88, true);
+                } else {
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                    ctx.strokeStyle = '#ef4444';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.roundRect(W - 350, 36, 308, 84, 14);
+                    ctx.fill();
+                    ctx.stroke();
+                    drawMastheadBadge(ctx, W - 196, 92, true);
+                }
 
                 // Lower-Third TV Chyron Banner
                 const chyronY = H - 310;
@@ -5253,11 +5252,15 @@
                 ctx.fillRect(0, 0, W, H);
                 drawFittedImageInBox(ctx, img, 0, 0, W, 640, z, py);
 
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-                ctx.beginPath();
-                ctx.roundRect(38, 30, 330, 74, 18);
-                ctx.fill();
-                drawMastheadBadge(ctx, 202, 79, true);
+                if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
+                    drawMastheadBadge(ctx, 200, 74, true);
+                } else {
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                    ctx.beginPath();
+                    ctx.roundRect(38, 30, 330, 74, 18);
+                    ctx.fill();
+                    drawMastheadBadge(ctx, 202, 79, true);
+                }
 
                 ctx.save();
                 ctx.beginPath();
