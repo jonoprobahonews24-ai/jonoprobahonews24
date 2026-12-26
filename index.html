@@ -4291,8 +4291,24 @@
                 if (isNewspaper) {
                     drawOverlayRoundLogoBadge(ctx, 540, 248, 38);
                 } else {
-                    const midY = Number(selectedPhotoCardDesign) === 10 ? 150 : 667;
-                    drawOverlayRoundLogoBadge(ctx, 540, midY, 46);
+                    const roundBadgePosMap = {
+                        1: { x: 540, y: 667, r: 46 },
+                        2: { x: 540, y: 590, r: 44 },
+                        4: { x: 540, y: 600, r: 44 },
+                        5: { x: 540, y: 616, r: 44 },
+                        6: { x: 540, y: 589, r: 44 },
+                        7: { x: 540, y: 609, r: 44 },
+                        8: { x: 540, y: 590, r: 44 },
+                        9: { x: 592, y: 615, r: 44 },
+                        10: { x: 540, y: 452, r: 44 },
+                        11: { x: 540, y: 594, r: 44 },
+                        12: { x: 540, y: 604, r: 44 },
+                        13: { x: 540, y: 390, r: 40 },
+                        14: { x: 540, y: 770, r: 44 },
+                        15: { x: 490, y: 600, r: 44 }
+                    };
+                    const pos = roundBadgePosMap[Number(selectedPhotoCardDesign)] || { x: 540, y: 667, r: 44 };
+                    drawOverlayRoundLogoBadge(ctx, pos.x, pos.y, pos.r);
                 }
             }
             if (activeCardInsetImage && !isNewspaper) {
@@ -4592,16 +4608,12 @@
                 const mastY = 92;
 
                 if (portalSettings.showWordmarkCard !== false && activeWordmarkLogoImg) {
-                    const maxW = 540;
-                    const maxH = 106;
+                    const maxW = 420;
+                    const maxH = 92;
                     const sc = Math.min(maxW / activeWordmarkLogoImg.width, maxH / activeWordmarkLogoImg.height);
                     const dw = activeWordmarkLogoImg.width * sc;
                     const dh = activeWordmarkLogoImg.height * sc;
-                    ctx.save();
-                    ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
-                    ctx.shadowBlur = 10;
-                    ctx.drawImage(activeWordmarkLogoImg, centerX - dw / 2, 10 + (maxH - dh) / 2, dw, dh);
-                    ctx.restore();
+                    ctx.drawImage(activeWordmarkLogoImg, 55, 16 + (maxH - dh) / 2, dw, dh);
                 } else {
                     ctx.font = '76px "Galada", "Tiro Bangla", serif';
                     const mainWord = 'জনপ্রবাহ';
@@ -5102,11 +5114,11 @@
                 ctx.fillStyle = qGrad;
                 ctx.fillRect(0, 0, W, H);
 
-                drawMastheadBadge(ctx, W / 2, 92, true);
+                drawMastheadBadge(ctx, 245, 86, true);
                 ctx.fillStyle = '#fbbf24';
                 ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(dateText, W / 2, 128);
+                ctx.textAlign = 'right';
+                ctx.fillText(dateText, W - 56, 80);
 
                 ctx.fillStyle = 'rgba(220, 38, 38, 0.35)';
                 ctx.font = '900 180px serif';
@@ -5303,7 +5315,7 @@
                 ctx.fillText(`জনপ্রবাহ২৪  •  ${data.category}  •  ${dateText}`, 0, 0);
                 ctx.restore();
 
-                drawMastheadBadge(ctx, 592, 86, false);
+                drawMastheadBadge(ctx, 325, 82, false);
                 ctx.save();
                 ctx.beginPath();
                 ctx.roundRect(128, 120, W - 180, 495, 18);
@@ -5323,11 +5335,11 @@
                 ctx.fillStyle = '#dc2626';
                 ctx.fillRect(0, 0, W, 14);
 
-                drawMastheadBadge(ctx, W / 2, 88, false);
+                drawMastheadBadge(ctx, 245, 82, false);
                 ctx.fillStyle = '#64748b';
                 ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(`${data.category}  •  ${dateText}`, W / 2, 122);
+                ctx.textAlign = 'right';
+                ctx.fillText(`${data.category}  •  ${dateText}`, W - 56, 76);
 
                 drawTwoToneHeadline(ctx, titleText, W / 2, 142, W - 120, 290, '#dc2626', '#0f172a');
 
